@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: picker-app
+    runtime: python
+    plan: free
+    branch: codex/picker-online
+    buildCommand: python -m pip install -r requirements-app.txt
+    startCommand: python serve_app.py --hosted
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"

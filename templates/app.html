@@ -288,6 +288,7 @@ main{background:radial-gradient(ellipse 780px 435px at 86% 0%,#372319 0%,#201915
 {
 let D=null,cohort=null,sampleFn=null;
 const localClaude=window.__PICKER_LOCAL__===true;
+const hosted=window.__PICKER_HOSTED__===true;
 const coverage=window.__PICKER_COVERAGE__;
 const MATCHUP_SERIES=['deep','spotlight'];
 
@@ -621,6 +622,7 @@ function returnWinTable(methods=['spotlight']){
 }
 
 function liveBatchStudy(){
+  if(hosted)return '';
   const dates=Object.keys(coverage||{}).sort();
   if(!localClaude||!dates.length)return `<section class="expanded-study batch-study"><h2>Rerun all takes</h2>
     <p>Use your Claude API key in the local app to generate fresh maps for all ${D.takes.length} themes.</p>${localSetup('research')}</section>`;
@@ -871,7 +873,7 @@ function viewWrite(){
         <div id="coverage" class="coverage-card" aria-live="polite"></div></div>
       ${browserKey?`<div class="field"><label for="api-key">Claude API key</label>
         <input id="api-key" type="password" maxlength="1024" autocomplete="off" spellcheck="false" placeholder="Paste your Claude Console key">
-        <p class="cap" style="margin-top:5px">Used for one request and cleared when you submit. <a href="${keyGuide}" target="_blank" rel="noopener noreferrer">Get a Claude API key</a>.</p></div>`:''}
+        <p class="cap" style="margin-top:5px">Used for one request and cleared when you submit. ${hosted?'This hosted app forwards the key to Anthropic over HTTPS. Picker does not save it. ':''}<a href="${keyGuide}" target="_blank" rel="noopener noreferrer">Get a Claude API key</a>.</p></div>`:''}
       <button class="btn run" id="go" ${offline?'hidden':''}>Map the supply chain</button>
       <p id="st" class="run-status" aria-live="polite">${localClaude?'Your thesis and the eligible tickers go to Claude.':sampleFn?'':'Start the local app for live mapping or use the tools below.'}</p>
     </div>
