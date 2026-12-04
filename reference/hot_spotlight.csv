@@ -1,0 +1,7 @@
+window,group,take_dates,threshold,deep_calmer,median_vol_cut,deep_shallower_dd,median_return_gap
+whole period,calm spotlight,16,0.24077922657480094,4.0,-0.08826208031086735,4.0,-0.028431369271144813
+whole period,hot spotlight,16,0.24077922657480094,12.0,0.2478584243262662,11.0,0.137699671611054
+whole period,"spearman(spotlight vol before, vol cut)",32,0.24077922657480094,,0.46114369501466274,,
+after cutoff only,calm spotlight,16,0.24077922657480094,6.0,-0.058976371201480804,5.0,-0.051105218161155486
+after cutoff only,hot spotlight,16,0.24077922657480094,12.0,0.270790967684918,12.0,0.07277360479262401
+after cutoff only,"spearman(spotlight vol before, vol cut)",32,0.24077922657480094,,0.3167155425219941,,

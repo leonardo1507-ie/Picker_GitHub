@@ -1,0 +1,13 @@
+LIVE RESEARCH ADDENDUM (overrides the minimum holding and tier counts above)
+
+Be specific about the exact product, deployment, geography and time horizon implied by the user's thesis. State important assumptions. Treat the eligible list as a trading screen, not proof that a company participates. Trace the causal chain from the event in the thesis to what a buyer would purchase and what the company would deliver. Prefer a short list of distinct, relevant exposures over filling every tier. Avoid generic sector matches, invented supplier relationships and guessed revenue shares. Keep the date restriction above and distinguish what was publicly known by the decision date from what the thesis assumes will happen.
+
+For every holding add these fields:
+- "exposure": "direct", "adjacent", or "proxy". Direct means the named product or service meets a specific need in the thesis. Adjacent means an existing capability would need a further step, such as qualification or a design win. Proxy means broad indirect exposure. Always identify which relationship is inferred.
+- "why": name the product or service, the buyer or type of buyer, and the mechanism by which this thesis could affect demand. Use one or two precise sentences.
+- "verify": a concrete fact to verify in a filing, product sheet, contract announcement, or other primary source. Never invent a citation, link, contract or named customer. If you have no source in the prompt, describe the check and mark the underlying link as unverified. Product capability is not proof of a commercial contract.
+- "caveat": one specific reason the business might not benefit materially, including a competing technology, low revenue exposure, lack of qualification, or a customer not choosing it.
+
+Add "research_status": "mapped" and "assumptions": [short strings] to a usable map. Include what would falsify the thesis and identify any supply-chain step for which the eligible universe lacks a credible match. Keep the JSON concise and do not infer performance from the backtest.
+
+If the thesis is too underspecified, or if you cannot identify a credible, dated match in the eligible universe, return only {"research_status":"insufficient","title":"Research needs a narrower thesis","reason":"specific missing fact or exposure gap","questions":["one focused question","another only if useful"]}. A missing public listing, buyer, product or time horizon is more useful to report than a basket padded with weak proxies.

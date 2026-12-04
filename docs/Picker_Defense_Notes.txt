@@ -1,0 +1,15 @@
+Picker presentation script
+Leonardo Gandini, MiF AG-1
+199 spoken words. Target 1:50, including slide changes.
+
+1. 0:00–0:23
+I built Picker around a question I would ask as a small investor. If I believe in a theme, can I stay invested while taking less risk? Say I believe data centers will move into orbit. One route is to buy the space stocks everyone knows.
+
+2. 0:23–0:49
+Picker looks at the businesses that could supply the buildout, from electronics to communications. Claude maps those links. I tested the supply-chain basket against the headline stocks for sixteen themes, using up to about five thousand eligible securities. Both baskets faced the same test dates and modeled costs.
+
+3. 0:49–1:15
+In the longest backtest, Picker had lower volatility in fourteen of sixteen themes and smaller drawdowns in thirteen. It earned more in twelve. Those results changed with the start date. From July, nine themes beat the headline stocks on return.
+
+4. 1:15–1:50
+In the Space backtest, imagine a thousand dollars at each basket’s own peak. The worst fall was about two hundred eighty-two dollars for Picker and seven hundred forty-three for the headline stocks. In the app I can try a smaller amount and check it against my loss budget. That helps me decide how much of the theme I could keep holding through a bad stretch.

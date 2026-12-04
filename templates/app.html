@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picker</title>
+
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#111110;--surface:#1a1918;--ink:#f5eee7;--slate:#cfc0b6;
+  --font-ui:"Avenir Next","Segoe UI",sans-serif;--font-display:Georgia,serif;
+  --line:#483d37;--soft:#24201d;
+  --deep:#ffa784;--hot:#c9c4db;
+  --t2:#f8ad83;--t3:#d79671;--t4:#c5a18e;--t5:#b8a4aa;
+  --y:#42291e;--kw:#dfbf84;--etf:#c2abc6;--spy:#d1c5bf;
+  --up:#ffb38f;--dn:#f3b4ba;--cut:#ffd38d;--accent-ink:#21130e;
+  --navy:#1d1512;--navy-light:#392319;--mint:#f2c6af;
+  --shadow:0 12px 32px rgb(0 0 0 / .24)
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-ui);overflow-x:clip}
+a{color:inherit}button,select,textarea{font:inherit;color:inherit}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+nav a.on{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}h3{font-size:17px;margin:0 0 6px}
+.lede{color:var(--slate);max-width:68ch;margin:0 0 18px;font-size:17px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:9px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:14px;min-height:44px;text-align:left}
+.seg button.on{background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}.seg small{display:block;font-weight:500;color:var(--slate);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}
+.kpi{padding:14px 16px;border:1px solid var(--line);border-radius:14px}.kpi .l{font-size:13px;color:var(--slate)}.kpi .v{font-size:clamp(22px,3vw,30px);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .s{font-size:13px;color:var(--slate)}.kpi.key{background:var(--y);border-color:var(--y);color:#101418}.kpi.key .l,.kpi.key .s{color:#3b3f45}
+.up{color:var(--up)}.dn{color:var(--dn)}.kpi.key .up,.kpi.key .dn{color:#101418}
+.fig{position:relative;height:clamp(260px,36vw,380px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--slate);margin:8px 0}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ladder{display:grid;gap:6px}
+.rung{display:grid;grid-template-columns:86px minmax(0,1fr) 78px;gap:10px;align-items:center;border-radius:12px;padding:10px 12px;color:#fff}
+.rung .tn{font-size:12px;font-weight:700;opacity:.9;line-height:1.2}.rung .tn b{display:block;font-size:15px}
+.rung .chips{display:flex;flex-wrap:wrap;gap:5px}.chip{font-size:12px;font-weight:700;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.18);white-space:nowrap}
+.rung .rv{text-align:right;font-size:12px;line-height:1.2}.rung .rv b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.rung.r1{background:var(--hot);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 25%,transparent)}.rung.r2{background:var(--t2)}.rung.r3{background:var(--t3)}.rung.r4{background:var(--t4)}.rung.r5{background:var(--t5)}.rung.rs{background:var(--slate)}
+.rung.spot{background:transparent;color:var(--ink);border:2px dashed var(--hot)}.rung.spot .chip{background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot)}
+.cap{font-size:13px;color:var(--slate);margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.step{border-top:3px solid var(--deep);padding-top:10px}.step b{display:block;margin-bottom:4px}
+.board{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 200px 92px 92px;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.row:hover{border-color:var(--ink)}.row .t{font-weight:700}.row .a{font-size:13px;color:var(--slate)}
+.vb{display:grid;gap:4px;font-size:12px}.vb div{display:grid;grid-template-columns:62px 1fr 38px;gap:6px;align-items:center}.vb span.bar{height:8px;border-radius:4px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.num small{display:block;font-size:12px;color:var(--slate);font-weight:500}
+.note{font-size:14px;color:var(--slate);border-left:3px solid var(--cut);padding:8px 12px;background:var(--soft);border-radius:0 8px 8px 0;margin:12px 0;max-width:84ch}
+.note.ok{border-color:var(--up)}.note.info{border-color:var(--deep)}
+.quote{font-size:clamp(17px,2vw,20px);line-height:1.45;margin:0 0 16px;max-width:72ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.layer{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:8px;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--slate);font-weight:600}
+td.num,th.num{text-align:right}.scroll{overflow-x:auto}
+textarea{width:100%;min-height:120px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;resize:vertical}
+select{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;font-size:16px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;min-height:44px}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips2 button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 12px;cursor:pointer;font-size:14px;min-height:40px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+footer{font-size:13px;color:var(--slate);border-top:1px solid var(--line)}
+@media(max-width:860px){.hero,.grid2{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) 92px}.row .hide{display:none}.rung{grid-template-columns:64px minmax(0,1fr) 64px}}
+@media(prefers-reduced-motion:no-preference){.fig path.main{stroke-dasharray:4000;stroke-dashoffset:4000;animation:draw 1.2s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+
+/* Result pages */
+.result-heading{max-width:76ch}.result-heading .quote{color:var(--slate);font-size:clamp(15px,2vw,18px)}
+.result-period{color:var(--slate);font-size:14px;margin:6px 0 0}
+.result-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.result-metric{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.result-metric h3{margin:0 0 5px;font-weight:600;font-size:13px;color:var(--slate)}
+.result-metric strong{display:block;font-size:clamp(21px,4vw,31px);line-height:1.2;font-variant-numeric:tabular-nums}
+.result-metric small{display:block;margin-top:3px;color:var(--slate);font-size:13px}
+.result-plot{border:1px solid var(--line);border-radius:16px;padding:13px 13px 6px}
+.result-plot h3{margin:0 0 3px}.result-plot .fig{height:clamp(205px,38vw,320px)}
+.result-section{margin-top:24px}.result-section>p{max-width:78ch}.result-section .rung{overflow-wrap:anywhere}
+.holding-tier{padding:0;overflow:hidden}.holding-tier summary{padding:12px 15px;cursor:pointer;background:var(--soft);overflow-wrap:anywhere}
+.holding-tier summary .tier-budget{color:var(--slate);font-size:13px;margin-left:6px}
+.holding-tier .tier-body{padding:12px}.tier-body>p{margin:0 0 10px;color:var(--slate);font-size:14px}
+.holding-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.holding-card{padding:11px 12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.holding-card h4{font-size:15px;margin:0}.holding-card p{font-size:14px;margin:5px 0 8px}
+.holding-card .issuer{font-size:12px;color:var(--slate);font-weight:500;display:block}
+.holding-card dl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding-top:7px;border-top:1px solid var(--line)}
+.holding-card dt{font-size:11px;color:var(--slate)}.holding-card dd{margin:0;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+#res{scroll-margin-top:110px}#res:empty{display:none}.run-status{min-height:1.5em}
+@media(max-width:620px){.holding-grid,.result-metrics{grid-template-columns:1fr}.result-metric{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px}.result-metric h3{margin:0}.result-metric small{margin:0;grid-column:1/-1}.result-plot{padding:9px 7px 4px}nav a{font-size:13px;padding:7px 9px}.bar{gap:4px 10px}#res{scroll-margin-top:125px}}
+
+body{font-size:15px;line-height:1.6}
+header{background:var(--surface);box-shadow:0 1px 5px rgb(0 0 0 / .22)}
+.bar,.wrap{max-width:1180px}.bar{min-height:66px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:400 27px/1 var(--font-display);letter-spacing:-.035em}
+nav{gap:5px}nav a{font-size:14px;padding:7px 13px;border-radius:8px;color:var(--slate)}
+nav a:hover,nav a.on{background:var(--soft);color:var(--ink)}nav a.on{box-shadow:inset 0 -2px var(--deep)}
+h1{font-size:clamp(36px,6vw,65px);font-weight:800;letter-spacing:-.055em;line-height:1.02}
+h2{font-size:clamp(20px,2.4vw,27px);letter-spacing:-.035em;font-weight:800}
+h3{letter-spacing:-.015em}.lede{font-size:clamp(15px,2vw,17px)}
+.intro{margin:0 auto 28px;padding:clamp(24px,5.5vw,62px);overflow:hidden;border-radius:24px;
+  background:radial-gradient(ellipse at 98% 0%,#553124 0%,transparent 61%),linear-gradient(125deg,var(--navy),var(--navy-light));
+  color:var(--ink);box-shadow:var(--shadow)}
+.intro h1{max-width:15ch;margin-bottom:16px;text-wrap:pretty}
+.intro .lede{max-width:55ch;color:var(--slate);margin-bottom:22px}
+.action-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--deep);color:var(--accent-ink);padding:10px 17px;border-radius:9px}
+.btn:hover{filter:brightness(.93)}.btn:disabled{opacity:.62;cursor:progress}
+.btn.ghost{color:var(--ink);background:var(--surface)}
+.intro .btn{background:var(--mint);color:var(--accent-ink);box-shadow:none}
+.intro .btn.ghost{color:var(--ink);background:var(--soft);border:1px solid var(--line)}
+a:not(.btn):focus-visible,[tabindex]:focus-visible{outline-offset:3px}
+.hero{gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:stretch}
+.dash-panel,.result-plot{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(14px,2.2vw,24px)}
+.dash-panel h2{margin-bottom:13px}.dash-panel .kpis{gap:8px;margin:12px 0}
+.dash-panel .fig{height:clamp(190px,29vw,290px)}
+.kpi,.result-metric{background:var(--surface);border-color:var(--line);border-radius:12px}
+.kpi.key{background:var(--y);border-color:var(--line);color:var(--ink)}.kpi.key .l,.kpi.key .s{color:var(--slate)}
+.kpi.key .up,.kpi.key .dn{color:var(--ink)}
+.result-metric:first-child{box-shadow:inset 0 3px var(--deep)}
+.legend{gap:8px 14px;margin:11px 0}.legend i{width:18px;height:4px}
+.ladder{gap:8px}.rung{border:1px solid var(--line);border-left:4px solid var(--tier);background:var(--soft);color:var(--ink);box-shadow:none}
+.rung.r1,.rung.spot{--tier:var(--hot)}.rung.r2{--tier:var(--t2)}.rung.r3{--tier:var(--t3)}
+.rung.r4{--tier:var(--t4)}.rung.r5{--tier:var(--t5)}.rung.rs{--tier:var(--slate)}
+.rung.r1,.rung.r2,.rung.r3,.rung.r4,.rung.r5,.rung.rs,.rung.spot{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--tier);box-shadow:none}
+.rung.spot{background:color-mix(in srgb,var(--hot) 8%,var(--surface))}
+.rung .tn,.rung .rv{color:var(--slate)}.rung .tn b,.rung .rv b{color:var(--ink)}
+.rung .chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:5px;line-height:1.2}
+.rung.spot .chip{background:var(--surface)}
+.layer,.row,.holding-card{background:var(--surface)}.row:hover,.holding-tier summary:hover{border-color:var(--deep);background:var(--soft)}
+.holding-tier summary{padding:14px 15px}.holding-tier summary .tier-budget{display:inline-block}
+.holding-tier .tier-body{padding:14px;background:var(--bg)}.holding-card{padding:14px}
+.tag{background:var(--navy)!important;color:var(--ink)}
+.steps{gap:12px}.step{border:1px solid var(--line);border-top:3px solid var(--deep);border-radius:10px;padding:13px;background:var(--surface)}
+.scroll{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+th,td{padding:10px 12px}th{background:var(--soft)}tbody tr:last-child td{border-bottom:0}
+textarea,select,#api-key,#batch-key{background:var(--surface);color:var(--ink);border-color:var(--line)}
+#api-key{display:block;width:min(100%,440px);padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:9px}
+#tk{margin-top:5px}.chips2 button{background:var(--surface);border-radius:8px}
+.seg{background:var(--surface)}.seg button.on{background:var(--y)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.bar{min-height:0}.bar nav{margin-left:0}nav a{font-size:13px;padding:5px 8px;min-height:36px}
+.intro{border-radius:15px;margin-bottom:16px}
+.intro h1{font-size:clamp(30px,8.5vw,46px)}
+.dash-panel .kpi{padding:10px}.dash-panel .kpi .v{font-size:clamp(19px,6vw,25px)}
+.rung{grid-template-columns:52px minmax(0,1fr) 55px;gap:7px;padding:8px}
+.result-plot{padding:12px}.holding-tier summary .tier-budget{margin-top:3px}}
+
+.interactive-chart{cursor:crosshair;touch-action:pan-y}
+.interactive-chart:focus-visible{outline-offset:3px;border-radius:6px}
+.chart-tip{position:absolute;z-index:2;pointer-events:none;top:10px;width:max-content;max-width:calc(100% - 12px);padding:9px 11px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow);font-size:12px}
+.chart-tip strong{display:block;margin-bottom:4px}
+.chart-tip dl{margin:0}.chart-tip dl div{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:6px;margin:2px 0}
+.chart-tip i{width:7px;height:7px;border-radius:50%}.chart-tip dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums}
+.chart-guide{margin:4px 0 0}.holding-card .research-detail{margin:8px 0;padding-left:9px;border-left:2px solid var(--line);font-size:13px;color:var(--slate)}
+.exposure{display:inline-block;margin-top:5px;border:1px solid var(--line);border-radius:4px;background:var(--soft);padding:1px 5px;font-size:11px;font-weight:700}
+
+.matchup{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin:12px 0;padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.matchup strong{font-variant-numeric:tabular-nums}
+.audit{margin:18px 0}.audit summary{cursor:pointer;font-weight:700;color:var(--deep)}
+.audit .scroll{margin-top:8px}
+
+.workshop{max-width:1180px}.workshop .page-head{margin-bottom:20px}
+.workshop .page-head .lede{margin-bottom:0}
+.workbench{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.work-card{padding:clamp(16px,2.4vw,25px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.work-card label{display:block;font-weight:800;font-size:13px;margin:0 0 5px}
+.work-card .cap{margin:0 0 8px}.work-card textarea{min-height:180px;background:var(--bg);line-height:1.55}
+.work-card select,.work-card #api-key{width:100%;background:var(--bg)}
+.work-card .field{margin-bottom:15px}.work-card .field:last-child{margin-bottom:0}
+.work-card .btn.run{width:100%;margin-top:4px}
+.work-card .run-status{margin:9px 0 0;font-size:13px;color:var(--slate)}
+.coverage-card{margin:10px 0 16px;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+.coverage-card .cap{margin:7px 0 0}
+.coverage-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+.coverage-stats div+div{border-left:1px solid var(--line);padding-left:9px}
+.coverage-stats dt{color:var(--slate);font-size:11px;font-weight:700;line-height:1.3}
+.coverage-stats dd{margin:2px 0 0;color:var(--ink);font-size:clamp(16px,3vw,23px);font-weight:800;font-variant-numeric:tabular-nums}
+.workbench .chips2{margin:9px 0 0}.chips2 button:hover{border-color:var(--deep);color:var(--deep)}
+.work-tools{margin-top:14px}.work-tools .action-row{margin-top:10px}.work-tools textarea{margin:8px 0;min-height:96px}
+.result-metric .metric-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.result-metric .metric-pair div+div{border-left:1px solid var(--line);padding-left:9px}
+.result-metric .metric-pair dt{font-size:12px;line-height:1.3;color:var(--slate);padding-top:2px}
+.result-metric .metric-pair dd{margin:4px 0 0;font-size:clamp(18px,3vw,27px);line-height:1.15;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.metric-pair div:first-child dd{color:var(--deep)}.metric-pair div:last-child dd{color:var(--hot)}
+.result-metric h3{margin-bottom:9px}
+.result-outcome{border-left:4px solid var(--line);padding:11px 14px}
+.result-outcome.leading{border-left-color:var(--deep)}.result-outcome.trailing{border-left-color:var(--hot)}
+.result-outcome span{color:var(--slate);font-size:13px}
+.result-nav{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.result-nav button{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 9px;cursor:pointer;font-size:13px}
+.result-nav button:hover{border-color:var(--deep)}
+[data-result-section]{scroll-margin-top:110px}
+@media(max-width:760px){.workbench{grid-template-columns:minmax(0,1fr)}.work-card textarea{min-height:145px}}
+@media(max-width:620px){.result-metric{display:block}.result-metric .metric-pair{grid-template-columns:1fr 1fr}.result-metric h3{margin-bottom:7px}
+.coverage-card{padding:9px}.coverage-stats div+div{padding-left:5px}}
+
+.history-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.history-tools label{font-size:13px;font-weight:800}.history-tools select{font-size:13px;min-height:36px;padding:4px 8px}
+.history-caption{margin-top:8px}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.source-grid article{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:11px}
+.source-grid article p{margin:5px 0;color:var(--slate);font-size:14px}
+@media(max-width:650px){.source-grid{grid-template-columns:1fr}}
+
+.expanded-study{margin:24px 0;padding:clamp(14px,2.4vw,25px);background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.expanded-study .cap{max-width:90ch}.expanded-tools{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:15px 0}
+.expanded-tools label{font-size:13px;font-weight:800}.expanded-tools select{display:block;margin-top:3px}
+#expanded-summary{margin:0 0 4px;color:var(--slate);font-size:14px}
+.expanded-take{font:inherit;background:none;border:0;color:var(--deep);text-align:left;text-decoration:underline;cursor:pointer;padding:0}
+#expanded-detail{margin-top:13px;scroll-margin-top:100px}
+.expanded-study tr[aria-selected="true"]{background:var(--soft)}
+
+.dollar-risk{margin:16px 0;padding:clamp(12px,2vw,20px);background:var(--soft);border:1px solid var(--line);border-radius:13px}
+.dollar-risk h3{margin:0 0 5px}
+.dollar-risk-fields{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:11px 0}
+.dollar-risk-fields label{font-size:13px;font-weight:800;display:block}
+.dollar-risk-fields select,.dollar-risk-fields input{display:block;margin-top:3px;min-height:44px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:inherit;font-size:16px}
+.dollar-risk-fields input{width:min(190px,100%)}
+.dollar-risk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dollar-risk-card{border:1px solid var(--line);border-top:3px solid var(--deep);border-radius:9px;background:var(--surface);padding:10px 12px}
+.dollar-risk-card+.dollar-risk-card{border-top-color:var(--hot)}
+.dollar-risk-card strong{display:block;margin:0 0 6px}
+.dollar-risk-card dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin:0;font-size:14px}
+.dollar-risk-card dd{margin:0;font-variant-numeric:tabular-nums;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.dollar-risk-card dd:first-of-type{color:var(--dn)}
+.dollar-risk .cap:last-child{margin-bottom:0}
+@media(max-width:520px){.dollar-risk-cards{grid-template-columns:1fr}}
+
+.batch-study{border-top:4px solid var(--deep)}
+.batch-form{display:grid;grid-template-columns:minmax(145px,1fr) minmax(200px,1.6fr) auto;align-items:end;gap:12px;margin:17px 0 7px}
+.batch-form label{display:block;font-size:13px;font-weight:800}
+.batch-form select,.batch-form input{display:block;width:100%;min-height:44px;margin-top:4px}
+.batch-form input{box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.batch-progress{width:100%;height:9px;accent-color:var(--deep);margin-top:7px}
+.batch-study [hidden]{display:none}
+@media(max-width:670px){.batch-form{grid-template-columns:1fr}.batch-form .btn{width:100%}}
+
+
+/* Picker identity and research graphics. */
+.picker-mark{display:grid;grid-template-columns:repeat(3,3px);gap:3px;align-items:end;justify-content:center;align-content:center;
+  inline-size:32px;block-size:32px;flex:none;border:1px solid #aa694e;border-radius:9px;background:#302219;transform:rotate(-8deg)}
+.picker-mark i{display:block;width:3px;height:7px;border-radius:2px;background:var(--deep)}
+.picker-mark i:nth-child(2){height:12px}.picker-mark i:nth-child(3){height:17px}
+.page-head h1{font-family:var(--font-display);font-weight:400;line-height:1.04}
+h2{font-weight:700;letter-spacing:-.025em}
+#expanded-score .result-metric{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch}
+.comparison-track{display:block;position:relative;overflow:hidden;height:5px;border-radius:3px;background:var(--line)}
+.comparison-track::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--fill);background:var(--track-color,var(--deep));border-radius:inherit}
+#expanded-score .comparison-track{margin-top:11px}
+.dollar-risk-card .comparison-track{margin:8px 0 11px}
+.dollar-risk-card+.dollar-risk-card .comparison-track{--track-color:var(--hot)}
+.interactive-chart{background:linear-gradient(180deg,#161412,#121110);border-radius:8px}
+.legend i.spotlight-line{height:3px;background:repeating-linear-gradient(90deg,var(--legend-color) 0 5px,transparent 5px 8px)}
+.legend i{background:var(--legend-color)}
+.chart-tip dd{font-family:var(--font-ui)}
+#expanded-rows tr:hover{background:#27211d}
+footer .wrap{padding-block:3px}
+
+main{background:radial-gradient(ellipse 780px 435px at 86% 0%,#372319 0%,#201915 40%,transparent 79%)}
+.page-head{padding-block:clamp(12px,3vw,34px) 2px}
+.page-head::before{content:"";display:block;width:52px;height:3px;background:var(--deep);margin-bottom:20px}
+.page-head h1{max-width:21ch;letter-spacing:-.037em}
+.expanded-study,.work-card,.result-plot{background:linear-gradient(158deg,#201a17,var(--surface) 44%);border-radius:11px}
+.btn:not(.ghost){background:linear-gradient(110deg,#ffb18e,#ee875b)}
+.btn.ghost{border:1px solid var(--line);box-shadow:none}
+.btn[hidden]{display:none}
+#expanded-score{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#expanded-score .result-metric{box-shadow:none;border-top:2px solid var(--deep);border-radius:8px}
+#expanded-score strong{color:var(--deep)}
+#expanded-gap{margin-top:-7px}
+.dollar-risk{background:linear-gradient(138deg,#35231b,var(--soft) 58%)}
+.dollar-risk-card{border-radius:7px}
+.dollar-risk-card:first-child strong{color:var(--deep)}
+.dollar-risk-card:nth-child(2) strong{color:var(--hot)}
+@media(max-width:740px){#expanded-score{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.page-head::before{margin-bottom:14px}#expanded-score .result-metric{padding:9px}}
+</style><script id="inline-data"></script></head><body>
+<header><div class="bar"><a class="logo" aria-label="Picker" href="#research"><span class="picker-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Picker</span></a>
+<nav><a href="#research" data-v="research">Research</a><a href="#write" data-v="write">Write a take</a><a href="#home" data-v="home">About</a></nav></div></header>
+<main id="app"><div class="band wrap"><p class="lede">Loading takes…</p></div></main>
+<footer class="band"><div class="wrap">Picker is a capstone project by Leonardo Gandini: a written view becomes a supply-chain portfolio. Prices: Yahoo Finance weekly closes, dividend-adjusted and converted to US dollars. <span id="foot"></span></div></footer>
+<script>
+{
+let D=null,cohort=null,sampleFn=null;
+const localClaude=window.__PICKER_LOCAL__===true;
+const coverage=window.__PICKER_COVERAGE__;
+const MATCHUP_SERIES=['deep','spotlight'];
+
+const spaceTake=window.__PICKER_SPACE__;
+const browserKey=window.__PICKER_BROWSER_KEY__===true;
+const localApp='http://127.0.0.1:8765/';
+const keyGuide='https://platform.claude.com/docs/en/get-api-key';
+const localSetup=(page)=>`<p>Extract the Picker ZIP and open <strong>Start Picker.command</strong>. Leave Terminal running.</p>
+  <div class="action-row"><a class="btn" href="${localApp}#${page}">Open local Picker</a>
+  <a class="btn ghost" href="${keyGuide}" target="_blank" rel="noopener noreferrer">Get a Claude API key</a></div>`;
+let takeDraft=spaceTake||'';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(x,d=1)=>x==null||!isFinite(x)?'–':(x>0?'+':'')+(x*100).toFixed(d)+'%';
+const pp=(x,d=0)=>x==null||!isFinite(x)?'–':(x*100).toFixed(d)+'%';
+const cls=x=>x==null?'':x>=0?'up':'dn';
+const f2=x=>x==null||!isFinite(x)?'–':x.toFixed(2);
+const fmtD=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const COL={deep:'var(--deep)',spotlight:'var(--hot)',keyword:'var(--kw)',proxy_etf:'var(--etf)',spy:'var(--spy)'};
+const LAB={deep:'Picker deep supply chain',spotlight:'Spotlight names',keyword:'Keyword screen',proxy_etf:'Theme ETF',spy:'S&P 500'};
+const TCOL={1:'var(--hot)',2:'var(--t2)',3:'var(--t3)',4:'var(--t4)',5:'var(--t5)'};
+const TNAME={1:'Spotlight',2:'Subsystems',3:'Components',4:'Enablers',5:'Materials'};
+
+async function load(){
+  D=window.__PICKER__||await fetch('data.json').then(r=>r.json());
+  cohort=D.cohorts[0].as_of;
+  $('#foot').textContent=D.meta.last_close_note;
+  route();
+  window.claude?.use?.('sample').then(s=>{sampleFn=s;if(location.hash==='#write'||location.hash==='#regenerate')route()}).catch(()=>{});
+}
+const isClean=d=>D.cohorts.find(c=>c.as_of===d)?.clean;
+const segCohort=()=>`<div class="seg" role="group" aria-label="Start date">${D.cohorts.map((c,i)=>`<button data-c="${c.as_of}" class="${c.as_of===cohort?'on':''}">${i?'July cohort · '+fmtD(c.as_of):'January cohort · 2 Jan 2026'}<small>Retrospective replay</small></button>`).join('')}</div>`;
+function bindSeg(fn){document.querySelectorAll('.seg [data-c]').forEach(b=>b.onclick=()=>{cohort=b.dataset.c;fn()})}
+const cutNote=d=>`<div class="note">Retrospective results. The assumed model knowledge cutoff (${fmtD(D.meta.cutoff)}) is used for a sensitivity split. The takes, universe and recorded answers were assembled with access to later information.</div>`;
+const last=nav=>nav[nav.length-1]-1;
+const W=(M)=>M.full?'full':'post_cutoff';
+
+function chart(el, series, start, opts={}){
+  el.chartObserver?.disconnect();
+  const n=Math.max(...series.map(s=>s.v.length)), weeks=D.weeks.slice(start,start+n);
+  const all=series.flatMap(s=>s.v.filter(Number.isFinite));
+  const lo=Math.min(...all,1), hi=Math.max(...all,1);
+  let index=null, layout=null;
+  el.classList.add('interactive-chart');
+  el.tabIndex=0;
+  el.setAttribute('role','group');
+  el.setAttribute('aria-label','Cumulative return chart. Use the left and right arrow keys to inspect each week.');
+  el.innerHTML='<svg aria-hidden="true"><g class="plot"></g><g class="crosshair"></g></svg><div class="chart-tip" aria-live="polite" hidden></div>';
+  const svg=el.querySelector('svg'), plot=svg.querySelector('.plot');
+  const crosshair=svg.querySelector('.crosshair'), tip=el.querySelector('.chart-tip');
+  const color=item=>item.c||COL[item.k];
+  const label=item=>item.label||LAB[item.k]||item.k;
+  const show=i=>{
+    if(!layout||n===0)return;
+    const {w,h,pad,x,y}=layout;
+    index=Math.max(0,Math.min(n-1,i));
+    const at=x(index);
+    const entries=series.filter(item=>Number.isFinite(item.v[index]));
+    crosshair.innerHTML=`<line x1="${at}" x2="${at}" y1="${pad.t}" y2="${h-pad.b}" stroke="var(--slate)" stroke-dasharray="3 3"/>`+
+      entries.map(item=>`<circle cx="${at}" cy="${y(item.v[index])}" r="4" fill="${color(item)}" stroke="var(--surface)" stroke-width="2"/>`).join('');
+    tip.innerHTML=`<strong>${weeks[index]?'Week of '+fmtD(weeks[index]):'Observation '+(index+1)}</strong><dl>${entries.map(item=>
+      `<div><i style="background:${color(item)}"></i><dt>${esc(label(item))}</dt><dd>${pct(item.v[index]-1,2)}</dd></div>`).join('')}</dl>`;
+    tip.hidden=false;
+    const width=tip.offsetWidth;
+    const left=at+10+width<=w-5?at+10:at-width-10;
+    tip.style.left=`${Math.max(5,Math.min(left,w-width-5))}px`;
+  };
+  const clear=()=>{index=null;crosshair.innerHTML='';tip.hidden=true;};
+  const draw=()=>{
+    const w=el.clientWidth,h=el.clientHeight;
+    if(!w||!h||!n)return;
+    const pad={l:46,r:12,t:12,b:26},span=Math.max(1,w-pad.l-pad.r);
+    const x=i=>pad.l+span*i/Math.max(1,n-1),y=v=>h-pad.b-(h-pad.t-pad.b)*(v-lo)/Math.max(hi-lo,1e-8);
+    layout={w,h,pad,x,y,span};
+    let grid='';
+    for(let i=0;i<=4;i++){
+      const v=lo+(hi-lo)*i/4;
+      grid+=`<line x1="${pad.l}" x2="${w-pad.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pad.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--slate)">${pct(v-1,0)}</text>`;
+    }
+    grid+=`<line x1="${pad.l}" x2="${w-pad.r}" y1="${y(1)}" y2="${y(1)}" stroke="var(--slate)" stroke-opacity=".48"/>`;
+    const marks=w<520?2:4;
+    for(let i=0;i<marks;i++){
+      const j=Math.round((n-1)*i/(marks-1));
+      if(weeks[j])grid+=`<text x="${x(j)}" y="${h-6}" text-anchor="${i===0?'start':i===marks-1?'end':'middle'}" font-size="11" fill="var(--slate)">${fmtD(weeks[j])}</text>`;
+    }
+    if(opts.cut){
+      const j=weeks.findIndex(week=>week>opts.cut);
+      if(j>0)grid+=`<line x1="${x(j)}" x2="${x(j)}" y1="${pad.t}" y2="${h-pad.b}" stroke="var(--cut)" stroke-dasharray="4 3"/><text x="${x(j)-5}" y="${h-pad.b-8}" text-anchor="end" font-size="11" fill="var(--cut)">model cutoff →</text>`;
+    }
+    if(opts.studyStart){
+      const j=weeks.indexOf(opts.studyStart);
+      if(j>=0){
+        const at=x(j), right=at>w*.7;
+        grid+=`<line x1="${at}" x2="${at}" y1="${pad.t}" y2="${h-pad.b}" stroke="var(--slate)" stroke-dasharray="4 3"/>
+          <text x="${at+(right?-5:5)}" y="${pad.t+12}" text-anchor="${right?'end':'start'}" font-size="11" fill="var(--slate)">Backtest start</text>`;
+      }
+    }
+    const lines=[...series].reverse().map(item=>{
+      let connected=false;
+      const path=item.v.map((v,i)=>{
+        if(!Number.isFinite(v)){connected=false;return '';}
+        const step=`${connected?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+        connected=true;
+        return step;
+      }).join('');
+      const main=item.k==='deep'||item.k==='spotlight';
+      const dashed=item.k==='spotlight'||item.k==='spy';
+      const last=item.v.length-1;
+      const area=item.k==='deep'&&last>0&&item.v.every(Number.isFinite)
+        ? `<path d="${path} L${x(last).toFixed(1)},${y(1).toFixed(1)} L${x(0).toFixed(1)},${y(1).toFixed(1)} Z" fill="${color(item)}" opacity=".10"/>` : '';
+      return `${area}<path d="${path}" fill="none" stroke="${color(item)}" stroke-width="${main?2.5:1.6}" stroke-linejoin="round" stroke-linecap="round" ${dashed?'stroke-dasharray="5 4"':''}/>`;
+    }).join('');
+    plot.innerHTML=grid+lines;
+    if(index!==null)show(index);
+  };
+  const move=event=>{
+    if(!layout)return;
+    const at=event.clientX-el.getBoundingClientRect().left;
+    const i=Math.round((at-layout.pad.l)/layout.span*(n-1));
+    if(i!==index)show(i);
+  };
+  el.onpointermove=move;
+  el.onpointerdown=move;
+  el.onpointerleave=event=>{if(event.pointerType!=='touch')clear();};
+  el.onblur=clear;
+  el.onfocus=()=>{if(index===null)show(n-1);};
+  el.onkeydown=event=>{
+    const current=index??n-1;
+    const at={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:n-1}[event.key];
+    if(event.key==='Escape')clear();
+    if(at!==undefined){event.preventDefault();show(at);}
+  };
+  const observer=new ResizeObserver(()=>{if(el.isConnected)draw();else observer.disconnect();});
+  el.chartObserver=observer;
+  observer.observe(el);
+  draw();
+}
+
+const chartGuide='<p class="cap chart-guide">Hover, tap, or use the arrow keys to inspect cumulative return by week.</p>';
+const legend=(ks,extra={})=>`<div class="legend">${ks.map(k=>`<span><i class="${k==='spotlight'?'spotlight-line':''}" style="--legend-color:${extra[k]?.c||COL[k]}"></i>${esc(extra[k]?.l||LAB[k])}</span>`).join('')}</div>`;
+
+function scatter(el,pts){
+  const draw=()=>{const Wd=el.clientWidth,H=el.clientHeight;if(!Wd)return;const pad={l:48,r:14,t:14,b:40};
+    const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),x0=Math.min(...xs)*.9,x1=Math.max(...xs)*1.05,y0=Math.min(0,...ys)-.05,y1=Math.max(...ys)+.05;
+    const X=v=>pad.l+(Wd-pad.l-pad.r)*(v-x0)/(x1-x0),Y=v=>pad.t+(H-pad.t-pad.b)*(1-(v-y0)/(y1-y0));
+    let g=`<line x1="${pad.l}" x2="${Wd-pad.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--slate)"/>`;
+    for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4;g+=`<text x="${pad.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--slate)">${pct(v,0)}</text>`}
+    for(let i=0;i<=4;i++){const v=x0+(x1-x0)*i/4;g+=`<text x="${X(v)}" y="${H-pad.b+16}" text-anchor="middle" font-size="11" fill="var(--slate)">${pp(v)}</text>`}
+    g+=`<text x="${(pad.l+Wd-pad.r)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--slate)">Spotlight volatility in the year before the decision</text>`;
+    if(pts.thr!=null)g+=`<line x1="${X(pts.thr)}" x2="${X(pts.thr)}" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--cut)" stroke-dasharray="4 3"/>`;
+    for(const p of pts)g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${Wd<520?4:5.5}" fill="${p.y>0?'var(--deep)':'var(--hot)'}" fill-opacity=".85"><title>${esc(p.l)}: ${pct(p.y)}</title></circle>`;
+    if(Wd>=520){const seen=new Set();for(const p of [...pts].sort((a,b)=>Math.abs(b.y)-Math.abs(a.y)).filter(p=>Math.abs(p.y)>.2||p.x>.5)){if(seen.has(p.s))continue;seen.add(p.s);const right=X(p.x)>Wd-150;g+=`<text x="${X(p.x)+(right?-8:8)}" y="${Y(p.y)+4}" text-anchor="${right?'end':'start'}" font-size="11" fill="var(--slate)">${esc(p.s)}</text>`}}
+    el.querySelector('svg').innerHTML=g};
+  el.innerHTML='<svg role="img" aria-label="Volatility cut against spotlight volatility"></svg>';new ResizeObserver(draw).observe(el);draw();
+}
+/* per-ticker stats from the embedded weekly returns */
+function tstat(t,s,e){const r=(D.R[t]||[]).slice(s+1,e+1).filter(v=>v!=null);if(r.length<3)return{ret:null,vol:null};let p=1;r.forEach(v=>p*=1+v);const m=r.reduce((a,b)=>a+b,0)/r.length;return{ret:p-1,vol:Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(r.length-1)*52)}}
+function basketVol(ts,s,e){const n=D.weeks.length;const rr=[];for(let k=s+1;k<=e;k++){let a=0,c=0;ts.forEach(t=>{const v=D.R[t]?.[k];if(v!=null){a+=v;c++}});if(c)rr.push(a/c)}const m=rr.reduce((a,b)=>a+b,0)/rr.length;return Math.sqrt(rr.reduce((a,b)=>a+(b-m)**2,0)/(rr.length-1)*52)}
+
+/* the tier ladder: spotlight dashed on top, then the portfolio's tiers going deeper */
+function ladder(b,start){
+  const e=D.weeks.length-1;const tiers=b.layers.filter(l=>l.role==='long').sort((a,c)=>(a.tier||9)-(c.tier||9));
+  const spotV=basketVol(b.spotlight,start-1,e);
+  let h=`<div class="ladder"><div class="rung spot"><div class="tn">The spotlight<b>${b.spotlight.length} names</b></div><div class="chips">${b.spotlight.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><div class="rv">volatility<b>${pp(spotV)}</b></div></div>`;
+  for(const l of tiers){const ts=l.holdings.map(x=>x.t);const v=basketVol(ts,start-1,e);
+    h+=`<div class="rung r${l.tier||5}"><div class="tn">Tier ${l.tier??'–'}<b>${pp(l.budget)}</b></div><div><div style="font-weight:700;font-size:14px;margin-bottom:4px">${esc(l.name)}</div><div class="chips">${ts.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div></div><div class="rv">volatility<b>${pp(v)}</b></div></div>`}
+  const sh=b.layers.filter(l=>l.role!=='long');for(const l of sh)h+=`<div class="rung rs"><div class="tn">${esc(l.role)}<b>${pp(l.budget)}</b></div><div><div style="font-weight:700;font-size:14px;margin-bottom:4px">${esc(l.name)}</div><div class="chips">${l.holdings.map(x=>`<span class="chip">${esc(x.t)}</span>`).join('')}</div></div><div class="rv"></div></div>`;
+  return h+`</div><p class="cap">Volatility: annualised, equal-weight within each band, from the start date to ${fmtD(D.meta.data_end)}. Tier 1 is capped at 25% of capital.</p>`;
+}
+
+function viewHome(){
+  $('#app').innerHTML=`<section class="band wrap"><div class="page-head"><h1>About Picker</h1>
+    <p class="lede">Compare the suppliers behind an investment theme with the stocks in the headlines. See how each basket performed and what its historical drawdown would mean at your proposed position size.</p></div>
+    <div class="action-row"><a class="btn" href="#research">Explore the expanded backtests</a><a class="btn ghost" href="#write">Write a take</a></div>
+    <section class="result-section"><h2>How Picker works</h2><div class="steps">
+      <div class="step"><b>Write an idea</b>Explain what changes and which businesses or customers it affects.</div>
+      <div class="step"><b>Map the suppliers</b>Claude proposes company links from the eligible universe. Picker checks listings and sizes the holdings.</div>
+      <div class="step"><b>Compare the baskets</b>Picker measures weekly net return, volatility and maximum drawdown against the spotlight stocks.</div>
+      <div class="step"><b>Check the loss in dollars</b>Enter an amount and compare the historical loss from each basket’s own peak.</div>
+    </div></section>
+  </section>`;
+}
+
+function viewTakes(){
+  const rows=D.takes.map(t=>{const b=t.by_date[cohort],M=b.metrics[W(b.metrics)];return{t,b,M,cut:1-M.deep.vol/M.spotlight.vol}}).sort((a,b)=>b.cut-a.cut);
+  const mx=Math.max(...rows.flatMap(r=>[r.M.deep.vol,r.M.spotlight.vol]));
+  $('#app').innerHTML=`<section class="band wrap"><h1>Every take, owned two ways.</h1><p class="lede">For each take the agent names the spotlight stocks and builds a deep supply-chain portfolio. Bars compare their annualised volatility; returns are since the start date.</p>${segCohort()}${cutNote(cohort)}
+  <div class="board" style="margin-top:16px">${rows.map(r=>`<a class="row" href="#take-${esc(r.t.id)}"><span><div class="t">${esc(r.b.title)}</div><div class="a">${esc(r.t.theme)} · ${esc(r.t.author)} · ${r.b.quality.n_holdings} holdings, ${r.b.quality.n_foreign} outside the US</div></span>
+  <span class="vb"><div><span>Deep</span><span class="bar" style="width:${r.M.deep.vol/mx*100}%;background:var(--deep)"></span><span class="num">${pp(r.M.deep.vol)}</span></div><div><span>Spotlight</span><span class="bar" style="width:${r.M.spotlight.vol/mx*100}%;background:var(--hot)"></span><span class="num">${pp(r.M.spotlight.vol)}</span></div></span>
+  <span class="num ${cls(r.M.deep.ret)}">${pct(r.M.deep.ret)}<small>deep return</small></span><span class="num hide ${cls(r.M.spotlight.ret)}">${pct(r.M.spotlight.ret)}<small>spotlight</small></span></a>`).join('')}</div></section>`;
+  bindSeg(viewTakes);
+}
+
+function holdingsTable(b,start){
+  const end=D.weeks.length-1;
+  return b.layers.map((l,i)=>`<details class="layer holding-tier" ${i===0?'open':''}>
+    <summary><span class="tag" style="background:${l.role==='long'?TCOL[l.tier]||'var(--deep)':'var(--slate)'}">${l.role==='long'?('Tier '+(l.tier??'–')):esc(l.role)}</span><strong>${esc(l.name)}</strong><span class="tier-budget">${pp(l.budget,1)} target · ${l.holdings.length} holdings</span></summary>
+    <div class="tier-body">${l.rationale?`<p>${esc(l.rationale)}</p>`:''}${l.bottleneck?`<p><b>Bottleneck</b> · ${esc(l.bottleneck)}</p>`:''}
+    <ul class="holding-grid">${l.holdings.map(h=>{
+      const perf=tstat(h.t,start-1,end), issuer=D.universe[h.t];
+      return `<li class="holding-card"><h4>${esc(h.t)}<span class="issuer">${esc(issuer?.name||'')}${issuer?.cur&&issuer.cur!=='USD'?' · '+esc(issuer.cur):''}</span></h4>
+        ${h.exposure?`<span class="exposure">${esc(h.exposure[0].toUpperCase()+h.exposure.slice(1))} exposure</span>`:''}
+        ${h.why?`<p>${esc(h.why)}</p>`:''}
+        ${h.verify?`<p class="research-detail"><b>What to verify</b> · ${esc(h.verify)}</p>`:''}
+        ${h.caveat?`<p class="research-detail"><b>Exposure risk</b> · ${esc(h.caveat)}</p>`:''}
+        <dl><div><dt>Closing weight</dt><dd>${pp(h.w,1)}</dd></div><div><dt>Stock return</dt><dd class="${cls(perf.ret)}">${pct(perf.ret)}</dd></div><div><dt>Annualized vol.</dt><dd>${pp(perf.vol,1)}</dd></div></dl></li>`;
+    }).join('')}</ul></div></details>`).join('');
+}
+function returnGap(deep,spotlight){
+  if(!Number.isFinite(spotlight))return '<p class="note">No eligible spotlight stocks for this take.</p>';
+  const delta=(deep-spotlight)*100, gap=Math.abs(delta).toFixed(1), tied=gap==='0.0';
+  const outcome=tied?'Returns were effectively tied':delta>0?'Supply chain earned more':'Spotlight earned more';
+  return `<div class="matchup result-outcome ${tied?'':delta>0?'leading':'trailing'}"><b>${outcome}</b>
+    <span><strong>${gap}</strong> percentage points</span></div>`;
+}
+function resultMetrics(deep,spotlight){
+  return `${returnGap(deep.ret,spotlight.ret)}<div class="result-metrics">${[
+    ['Net return','ret',pct],['Annualized volatility','vol',v=>pp(v,1)],['Max drawdown','mdd',pct]
+  ].map(([label,key,format])=>`<div class="result-metric"><h3>${label}</h3>
+    <dl class="metric-pair"><div><dt>Supply chain</dt><dd>${format(deep[key])}</dd></div>
+      <div><dt>Spotlight</dt><dd>${format(spotlight[key])}</dd></div></dl></div>`).join('')}</div>`;
+}
+
+const dollarFormat=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function dollarDrawdownPanel(extraField=''){
+  return `<section class="dollar-risk" data-dollar-risk aria-label="Historical drawdown in dollars">
+    <h3>Historical drawdown in dollars</h3>
+    <p class="cap">Enter a proposed investment amount to see what the worst weekly peak-to-trough drop would have meant in dollars.</p>
+    <div class="dollar-risk-fields">${extraField}<label>Investment amount (USD)
+      <input data-risk-amount type="number" inputmode="decimal" min="0.01" step="0.01" value="1000" required></label></div>
+    <div data-risk-results aria-live="polite" aria-atomic="true"></div>
+    <p class="cap">The filled bars show the share remaining at the trough. The amount represents the value at each portfolio’s own peak. The peaks and troughs can fall on different dates. Future losses may be larger.</p>
+  </section>`;
+}
+function bindDollarDrawdown(panel,readDrawdowns){
+  const input=panel.querySelector('[data-risk-amount]');
+  const display=panel.querySelector('[data-risk-results]');
+  const render=()=>{
+    const amount=input.valueAsNumber;
+    if(!input.validity.valid||!Number.isFinite(amount)){
+      input.setAttribute('aria-invalid','true');
+      display.textContent='Enter a positive amount in dollars and cents.';
+      return;
+    }
+    input.removeAttribute('aria-invalid');
+    const card=(label,drawdown)=>{
+      if(!Number.isFinite(drawdown)||drawdown>0){
+        return `<div class="dollar-risk-card"><strong>${label}</strong><p class="cap">No drawdown available for this comparison.</p></div>`;
+      }
+      const loss=Math.abs(drawdown)*amount;
+      return `<div class="dollar-risk-card"><strong>${label}</strong>
+        <span class="comparison-track" aria-hidden="true" style="--fill:${Math.max(0,100*(1+drawdown))}%"></span><dl>
+        <dt>Historical dollar loss</dt><dd>${dollarFormat.format(loss)}</dd>
+        <dt>Value at trough</dt><dd>${dollarFormat.format(amount-loss)}</dd>
+        <dt>Maximum drawdown</dt><dd>${pct(drawdown,1)}</dd>
+      </dl></div>`;
+    };
+    const [deep,spotlight]=readDrawdowns();
+    display.innerHTML=`<div class="dollar-risk-cards">${card('Supply chain',deep)}${card('Spotlight stocks',spotlight)}</div>`;
+  };
+  input.addEventListener('input',render);
+  render();
+  return render;
+}
+
+const resultNav=()=>`<div class="result-nav" role="group" aria-label="Jump to result section">
+  <button type="button" data-result-jump="backtest">Backtest</button>
+  <button type="button" data-result-jump="chain">Supply-chain map</button>
+  <button type="button" data-result-jump="holdings">Holdings</button>
+</div>`;
+function bindResultNav(container){
+  container.querySelectorAll('[data-result-jump]').forEach(button=>{
+    button.onclick=()=>{
+      const section=container.querySelector(`[data-result-section="${button.dataset.resultJump}"]`);
+      if(section){section.focus({preventScroll:true});section.scrollIntoView();}
+    };
+  });
+}
+const resultPeriod=(start,end)=>`<p class="result-period">${fmtD(start)} to week of ${fmtD(end)} · USD</p>`;
+const holdingsCaption='<p class="cap">Tier targets are portfolio budgets. Closing weights include market drift. Stock returns are individual USD returns over the backtest window.</p>';
+
+function scenarioBlock(t){
+  const sc=(D.scenario||[]).find(s=>s.take_id===t.id);if(!sc||cohort!==sc.as_of)return'';
+  const rowsT=sc.table.map(r=>`<tr><td>${esc(r.strategy)}</td><td class="num ${cls(r.claimed)}">${r.claimed==null?'–':pct(r.claimed)}</td><td class="num ${cls(r.measured)}">${pct(r.measured)}</td><td class="num">${r.gap==null?'–':pct(r.gap)}</td></tr>`).join('');
+  return `<section class="band wrap" style="padding-top:0"><h2>Your Scenario C note, checked against real prices</h2><p class="lede" style="font-size:16px">${esc(sc.note)} Returns below are in US dollars and include dividends; the note used local-currency price returns, so some gap is expected for the Canadian and European names.</p>
+  ${legend(['hold','naive','stop20'],{hold:{l:'Scenario C, buy and hold',c:'var(--deep)'},naive:{l:'Naive RKLB + RDW',c:'var(--hot)'},stop20:{l:'With 20% trailing stops',c:'var(--up)'},})}<div class="fig" id="f4"></div>${chartGuide}
+  <div class="grid2" style="margin-top:16px"><div class="scroll"><table><thead><tr><th>Strategy or holding</th><th class="num">Note claimed</th><th class="num">Measured</th><th class="num">Gap</th></tr></thead><tbody>${rowsT}</tbody></table></div>
+  <div><h3>What holds up and what does not</h3><p style="font-size:15px">Buy-and-hold risk: volatility ${pp(sc.risk.hold?.vol)} and worst drawdown ${pct(sc.risk.hold?.max_dd)}, against ${pp(sc.risk.naive?.vol)} and ${pct(sc.risk.naive?.max_dd)} for the naive RKLB + RDW basket.</p>
+  <p class="note">Treat the stop-loss results with care. The ratchet rule (tighten to 10% after a +100% gain) was designed after seeing this year’s path, so it is fitted to the data it is tested on. Stops here use weekly closes; daily stops would trigger at different prices.</p>
+  <p style="font-size:14px;color:var(--slate)">20% stops triggered on: ${sc.exits20.map(x=>`${esc(x.ticker)} (${fmtD(x.week)}, ${pct(x.gain)})`).join(', ')||'none'}.</p></div></div></section>`;
+}
+
+function viewTake(id){
+  const t=D.takes.find(x=>x.id===id);if(!t)return viewTakes();
+  const b=t.by_date[cohort],M=b.metrics,w=W(M),dp=M[w].deep,sp=M[w].spotlight;
+  const winRows=methods=>Object.entries(M).map(([wn,mm])=>methods.map(k=>mm[k]?`<tr><td>${wn==='full'?'Whole period':wn==='pre_cutoff'?'Before assumed cutoff':'After assumed cutoff'}</td><td>${LAB[k]}${k==='proxy_etf'?' ('+esc(t.proxy)+')':''}</td><td class="num ${cls(mm[k].ret)}">${pct(mm[k].ret)}</td><td class="num">${pp(mm[k].vol)}</td><td class="num">${pct(mm[k].mdd)}</td><td class="num">${pct(mm[k].ww)}</td><td class="num">${f2(mm[k].sharpe)}</td></tr>`:'').join('')).join('');
+  $('#app').innerHTML=`<section class="band wrap"><p style="margin:0 0 8px"><a href="#takes">← All takes</a> · Recorded study portfolio</p><h1>${esc(b.title)}</h1><p class="quote">“${esc(t.text)}” <span style="color:var(--slate);font-size:15px">— ${esc(t.author)}</span></p>${segCohort()}
+  ${resultPeriod(cohort,D.meta.data_end)}${resultNav()}${resultMetrics(dp,sp)}${dollarDrawdownPanel()}
+  <div class="result-plot" data-result-section="backtest" tabindex="-1"><h3>Cumulative return</h3>${legend(MATCHUP_SERIES)}<div class="fig" id="f1"></div>${chartGuide}</div>${cutNote(cohort)}
+  <div class="grid2" style="margin-top:22px"><div data-result-section="chain" tabindex="-1"><h2>The supply-chain map</h2><p>${esc(b.thesis)}</p>${ladder(b,b.start)}</div>
+  <div><h2>Key risks</h2><ul>${b.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>What would prove it wrong</h3><p>${esc(b.invalidation)}</p>
+  <h3 style="margin-top:18px">Before buying: risk the investor could see</h3><p style="font-size:15px">Over the 52 weeks before the decision, the deep portfolio’s day-one weights ran at ${pp(b.ex_ante.deep?.vol)} volatility against ${pp(b.ex_ante.spotlight?.vol)} for the spotlight names, with drawdowns of ${pct(b.ex_ante.deep?.max_dd)} and ${pct(b.ex_ante.spotlight?.max_dd)}.</p>
+  <h3 style="margin-top:18px">Agent checks</h3><p style="font-size:14px;color:var(--slate)">${b.quality.n_holdings} holdings, ${b.quality.n_foreign} listed outside the US · Tier 1 ${pp(b.quality.tier1_budget)} of capital · ${b.quality.dropped_tickers?`dropped as illiquid or outside the universe: ${esc(b.quality.dropped_tickers)}`:'no tickers dropped'} · overlap with the keyword screen ${pp(b.quality.jaccard_vs_keyword)}</p>
+  <p style="font-size:14px;color:var(--slate)">The keyword screen bought: ${b.keyword.map(esc).join(', ')}</p></div></div>
+  <section class="result-section" data-result-section="holdings" tabindex="-1"><h2>Holdings by tier</h2>${holdingsCaption}<div style="margin-top:12px">${holdingsTable(b,b.start)}</div></section>
+  <h2 style="margin-top:22px">Scoreboard</h2><div class="scroll"><table><thead><tr><th>Window</th><th>Strategy</th><th class="num">Return</th><th class="num">Volatility</th><th class="num">Max drawdown</th><th class="num">Worst week</th><th class="num">Sharpe</th></tr></thead><tbody>${winRows(MATCHUP_SERIES)}</tbody></table></div>
+  <details class="audit"><summary>Other benchmarks for the recorded study</summary><div class="scroll"><table><thead><tr><th>Window</th><th>Strategy</th><th class="num">Return</th><th class="num">Volatility</th><th class="num">Max drawdown</th><th class="num">Worst week</th><th class="num">Sharpe</th></tr></thead><tbody>${winRows(['keyword','proxy_etf','spy'])}</tbody></table></div></details></section>${scenarioBlock(t)}`;
+  archivedHistory($('#f1'),[b],b.nav,cohort,{cut:isClean(cohort)?null:D.meta.cutoff});
+  const sc=(D.scenario||[]).find(s=>s.take_id===t.id);
+  if(sc&&cohort===sc.as_of){chart($('#f4'),[{k:'hold',label:'Scenario C, buy and hold',v:sc.nav.hold,c:'var(--deep)'},{k:'naive',label:'RKLB + RDW',v:sc.nav.naive,c:'var(--hot)'},{k:'stop20',label:'20% trailing stops',v:sc.nav.stop20,c:'var(--up)'}],sc.start,{cut:D.meta.cutoff})}
+  bindResultNav($('#app'));
+  bindDollarDrawdown($('[data-dollar-risk]'),()=>[dp?.mdd,sp?.mdd]);
+  bindSeg(()=>viewTake(id));
+}
+
+function returnWinTable(methods=['spotlight']){
+  const windows={full:'Full window',pre_cutoff:'Before cutoff',post_cutoff:'After cutoff'};
+  const rows=D.cohorts.flatMap(c=>Object.entries(windows).flatMap(([window,label])=>{
+    const results=D.takes.map(t=>t.by_date[c.as_of]?.metrics[window]).filter(Boolean);
+    if(!results.length)return [];
+    const cells=methods.map(key=>{
+      const comparable=results.filter(m=>Number.isFinite(m.deep?.ret)&&Number.isFinite(m[key]?.ret));
+      const wins=comparable.filter(m=>m.deep.ret>m[key].ret).length;
+      return `<td class="num">${wins} / ${comparable.length}</td>`;
+    }).join('');
+    const start=c.as_of==='2025-12-29'?'2 Jan 2026':fmtD(c.as_of);
+    return `<tr><td>${start}</td><td>${label}</td>${cells}</tr>`;
+  })).join('');
+  return `
+    <div class="scroll"><table><thead><tr><th>Start</th><th>Window</th>${methods.map(k=>`<th class="num">${esc(LAB[k])}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function liveBatchStudy(){
+  const dates=Object.keys(coverage||{}).sort();
+  if(!localClaude||!dates.length)return `<section class="expanded-study batch-study"><h2>Rerun all takes</h2>
+    <p>Use your Claude API key in the local app to generate fresh maps for all ${D.takes.length} themes.</p>${localSetup('research')}</section>`;
+  return `<section class="expanded-study batch-study"><h2>Rerun all takes</h2>
+    <p class="cap">Claude maps each of the ${D.takes.length} takes using the expanded universe. Picker compares the portfolios with the obvious stocks for each thesis over the same dates, after modeled costs.</p>
+    <form class="batch-form" id="batch-form" autocomplete="off">
+      <label>Backtest start<select id="batch-date">${dates.map((d,i)=>`<option value="${esc(d)}">${fmtD(d)}${i===0?' · earliest':''}</option>`).join('')}</select></label>
+      <label>Claude API key<input id="batch-key" type="password" maxlength="1024" autocomplete="off" spellcheck="false" placeholder="Paste your Claude Console key" required></label>
+      <button class="btn" type="submit" id="batch-run">Run all ${D.takes.length} takes</button>
+    </form>
+    <p class="cap" id="batch-coverage"></p>
+    <p class="cap">Enter the key once for the whole batch. The local server forwards it to Claude and clears it when the run finishes. API usage is billed to your Claude account.</p>
+    <progress class="batch-progress" id="batch-progress" aria-label="Batch progress" hidden></progress>
+    <p class="run-status" id="batch-status" role="status">Checking for a previous run…</p>
+    <p class="cap" id="batch-note" hidden>These are retrospective backtests of newly generated maps. Select a take to see the series, holdings and any gaps in price coverage.</p>
+    <div class="scroll" id="batch-results" hidden><table><thead><tr><th>Take</th><th class="num">Supply chain</th><th class="num">Spotlight</th><th class="num">Gap</th><th>Result</th></tr></thead><tbody id="batch-rows"></tbody></table></div>
+    <div id="batch-detail" tabindex="-1"></div></section>`;
+}
+function bindLiveBatch(){
+  const form=$('#batch-form');
+  if(!form)return;
+  const date=$('#batch-date'), key=$('#batch-key'), button=$('#batch-run'), status=$('#batch-status');
+  const progress=$('#batch-progress'), detail=$('#batch-detail'), results=$('#batch-results'), tbody=$('#batch-rows');
+  let rendered='', lastRun='', timer, submitting=false;
+  const syncCoverage=()=>{
+    const row=coverage[date.value];
+    $('#batch-coverage').textContent=`${row.total.toLocaleString()} eligible securities · ${row.stocks.toLocaleString()} stocks · ${row.etfs.toLocaleString()} ETFs and funds`;
+  };
+  const outcome=row=>row.gap>1e-10?'Beat spotlight':row.gap< -1e-10?'Trailed spotlight':'Tied';
+  const fetchReport=async init=>{
+    const response=await fetch('/api/batch',init);
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Picker could not load batch results.');
+    return data.report;
+  };
+  const showDetail=(row,report)=>{
+    detail.querySelector('.fig')?.chartObserver?.disconnect();
+    const heldMissing=Object.values(row.missing_weeks).reduce((a,b)=>a+b,0);
+    detail.innerHTML=`<section class="result-plot"><h3>${esc(row.theme)} · ${fmtD(report.as_of)}</h3>
+      ${returnGap(row.deep_return,row.spotlight_return)}${dollarDrawdownPanel()}
+      <p class="cap">Supply chain holdings: ${row.deep_tickers.map(esc).join(', ')}<br>Spotlight stocks: ${row.spotlight_tickers.map(esc).join(', ')}</p>
+      ${heldMissing?`<p class="cap">${heldMissing} held position-weeks had no reported return and were treated as flat.</p>`:''}
+      ${legend(MATCHUP_SERIES)}<div class="fig" id="batch-chart"></div>${chartGuide}</section>`;
+    bindDollarDrawdown(detail.querySelector('[data-dollar-risk]'),()=>[row.drawdown?.deep,row.drawdown?.spotlight]);
+    chart($('#batch-chart'),MATCHUP_SERIES.map(k=>({k,v:row.nav[k]})),D.weeks.indexOf(report.as_of));
+    detail.focus({preventScroll:true});
+    detail.scrollIntoView({block:'nearest'});
+  };
+  const render=report=>{
+    if(!form.isConnected)return;
+    const running=report?.status==='running';
+    button.disabled=running||submitting;
+    date.disabled=running||submitting;
+    key.disabled=running||submitting;
+    if(!report){status.textContent='Ready to run.';return;}
+    if(lastRun!==report.started){
+      date.value=report.as_of;
+      syncCoverage();
+      detail.querySelector('.fig')?.chartObserver?.disconnect();
+      detail.innerHTML='';
+      lastRun=report.started;
+    }
+    const tested=report.rows.filter(row=>row.status==='tested');
+    const wins=tested.filter(row=>outcome(row)==='Beat spotlight').length;
+    const pending=report.total-report.rows.length;
+    const skipped=report.rows.length-tested.length;
+    const stage=running?`Running${report.current?' · '+report.current:''}`:({finished:'Finished',stopped:'Stopped',interrupted:'Interrupted'})[report.status];
+    status.textContent=`${stage}. ${report.rows.length} of ${report.total} attempted. ${wins} of ${tested.length} tested takes beat spotlight. ${fmtD(report.as_of)}–${fmtD(report.through)}.${skipped?' '+skipped+' without a usable comparison.':''}${!running&&pending?' '+pending+' unattempted.':''}${report.message?' '+report.message:''}`;
+    progress.hidden=!running;
+    progress.max=report.total;
+    progress.value=report.rows.length;
+    const revision=report.started+'|'+report.rows.length;
+    if(revision===rendered)return;
+    rendered=revision;
+    const rows=[...report.rows].sort((a,b)=>(b.gap??-Infinity)-(a.gap??-Infinity));
+    results.hidden=!rows.length;
+    $('#batch-note').hidden=!tested.length;
+    tbody.innerHTML=rows.map((row,i)=>{
+      const compared=row.status==='tested';
+      return `<tr><td>${compared?`<button class="expanded-take" type="button" data-batch-row="${i}">${esc(row.theme)}</button>`:esc(row.theme)}</td>
+        <td class="num">${pct(row.deep_return,2)}</td><td class="num">${pct(row.spotlight_return,2)}</td>
+        <td class="num ${cls(row.gap)}">${compared?pct(row.gap,2).replace('%',' pp'):'–'}</td>
+        <td>${compared?outcome(row):`<strong>${row.status==='insufficient'?'Insufficient coverage':'Error'}</strong><small>${esc(row.reason)}</small>`}</td></tr>`;
+    }).join('');
+    tbody.querySelectorAll('[data-batch-row]').forEach(element=>{
+      element.onclick=()=>showDetail(rows[+element.dataset.batchRow],report);
+    });
+  };
+  const poll=async()=>{
+    if(!form.isConnected||submitting)return;
+    try{
+      const report=await fetchReport();
+      if(submitting||!form.isConnected)return;
+      render(report);
+      if(report?.status==='running')timer=setTimeout(poll,1800);
+    }catch{
+      status.textContent='Could not read the batch status. Reconnecting…';
+      timer=setTimeout(poll,3500);
+    }
+  };
+  date.onchange=syncCoverage;
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    if(submitting||button.disabled)return;
+    const apiKey=key.value.trim();
+    if(!apiKey){key.focus();return;}
+    const as_of=date.value;
+    key.value='';
+    submitting=true;
+    button.disabled=date.disabled=key.disabled=true;
+    status.textContent='Starting the batch…';
+    clearTimeout(timer);
+    try{
+      const report=await fetchReport({method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({as_of,api_key:apiKey})});
+      submitting=false;
+      render(report);
+      if(report.status==='running')timer=setTimeout(poll,1800);
+    }catch(error){
+      submitting=false;
+      button.disabled=date.disabled=key.disabled=false;
+      status.textContent=error.message;
+      if(error.message==='A batch is already running.')poll();
+    }
+  };
+  syncCoverage();
+  poll();
+}
+
+function expandedStudy(){
+  const data=D.expanded_study;
+  if(!data?.rows?.length)return '';
+  return `<section class="expanded-study"><h2>Expanded-universe results by take</h2>
+    <p class="cap">Actual net backtests on historical adjusted prices. Picker adds candidates from fixed Codex lists to recorded Claude maps and compares them with the eligible spotlight stocks. The April test replays the maps for the 29 December 2025 start. The windows overlap and the results are retrospective.</p>
+    <div class="expanded-tools"><label for="expanded-date">Start date<select id="expanded-date">${data.cohorts.map(c=>`<option value="${esc(c.date)}">${fmtD(c.date)}</option>`).join('')}</select></label>
+    <p id="expanded-summary" aria-live="polite"></p></div>
+    <div class="result-metrics" id="expanded-score" aria-label="Picker advantages versus spotlight stocks"></div>
+    <p class="cap" id="expanded-gap"></p>
+    ${dollarDrawdownPanel(`<label>Take<select id="expanded-risk-take">${D.takes.map(t=>`<option value="${esc(t.id)}"${t.id==='space-data-centers'?' selected':''}>${esc(t.id==='space-data-centers'?'Space data centers':t.theme)}</option>`).join('')}</select></label>`)}
+    <div class="scroll"><table><thead><tr><th>Take</th><th class="num">Picker return</th><th class="num">Spotlight return</th><th class="num">Return gap</th><th class="num">Picker drawdown</th><th class="num">Spotlight drawdown</th></tr></thead><tbody id="expanded-rows"></tbody></table></div>
+    <p class="cap">Gaps are in percentage points after modeled costs. Select a take to see its interactive chart, volatility and tickers.</p>
+    <div id="expanded-detail" tabindex="-1"></div></section>`;
+}
+function bindExpandedStudy(selectedDate, selectedTake){
+  const selector=$('#expanded-date');
+  if(!selector)return;
+  const data=D.expanded_study, delta=v=>`${pct(v).replace('%','')} pp`;
+  const detail=$('#expanded-detail'), take=$('#expanded-risk-take');
+  const risk=bindDollarDrawdown(take.closest('[data-dollar-risk]'),()=>{
+    const row=data.rows.find(r=>r.as_of===selector.value&&r.take_id===take.value);
+    return [row?.expanded_drawdown,row?.spotlight_drawdown];
+  });
+  const epsilon=1e-10;
+  const showTake=(row, focus=false)=>{
+    take.value=row.take_id;
+    risk();
+    detail.querySelector('.fig')?.chartObserver?.disconnect();
+    detail.innerHTML=`<section class="result-plot"><h3>${esc(take.selectedOptions[0].text)} · ${fmtD(row.as_of)}</h3>
+      ${resultMetrics({ret:row.expanded_return,vol:row.expanded_vol,mdd:row.expanded_drawdown},{ret:row.spotlight_return,vol:row.spotlight_vol,mdd:row.spotlight_drawdown})}
+      <p class="cap">Added to the supply chain: ${row.added.map(esc).join(', ')||'none'} · Spotlight stocks: ${row.spotlight.map(esc).join(', ')}</p>
+      ${legend(MATCHUP_SERIES)}<div class="fig" id="expanded-chart"></div>${chartGuide}</section>`;
+    chart($('#expanded-chart'),[{k:'deep',v:row.nav.expanded},{k:'spotlight',v:row.nav.spotlight}],D.weeks.indexOf(row.as_of));
+    document.querySelectorAll('[data-expanded-take]').forEach(button=>button.closest('tr').setAttribute('aria-selected',String(button.dataset.expandedTake===row.take_id)));
+    if(focus){detail.focus({preventScroll:true});detail.scrollIntoView();}
+  };
+  const render=()=>{
+    const cohort=data.cohorts.find(c=>c.date===selector.value);
+    const rows=data.rows.filter(r=>r.as_of===cohort.date).sort((a,b)=>b.return_gap-a.return_gap);
+    const outcomes=rows.map(r=>[
+      r.return_gap>epsilon,
+      r.expanded_vol<r.spotlight_vol-epsilon,
+      r.expanded_drawdown>r.spotlight_drawdown+epsilon
+    ]);
+    const tally=index=>outcomes.filter(o=>o[index]).length;
+    const gaps=rows.map(r=>r.return_gap), midpoint=Math.floor(gaps.length/2);
+    const medianGap=gaps.length%2?gaps[midpoint]:(gaps[midpoint-1]+gaps[midpoint])/2;
+    $('#expanded-summary').textContent=`${cohort.n_eligible.toLocaleString()} eligible securities · ${rows[0].weeks} weeks through ${fmtD(rows[0].end)}`;
+    const metrics=[
+      ['Higher net return',tally(0)],['Lower volatility',tally(1)],
+      ['Shallower drawdown',tally(2)],['Better on all three',outcomes.filter(o=>o.every(Boolean)).length]
+    ];
+    $('#expanded-score').innerHTML=metrics.map(([label,count])=>`<div class="result-metric"><h3>${label}</h3><strong>${count} of ${rows.length}</strong>
+      <span class="comparison-track" aria-hidden="true" style="--fill:${100*count/rows.length}%"></span></div>`).join('');
+    $('#expanded-gap').textContent=`Median paired net return gap ${delta(medianGap)} versus spotlight stocks.`;
+    $('#expanded-rows').innerHTML=rows.map(r=>`<tr><td><button class="expanded-take" type="button" data-expanded-take="${esc(r.take_id)}">${esc(r.take_id==='space-data-centers'?'Space data centers':r.theme)}</button></td>
+      <td class="num">${pct(r.expanded_return)}</td><td class="num">${pct(r.spotlight_return)}</td>
+      <td class="num ${cls(r.return_gap)}">${delta(r.return_gap)}<small>${r.return_gap>epsilon?'Beat spotlight':r.return_gap< -epsilon?'Trailed spotlight':'Tied'}</small></td>
+      <td class="num">${pct(r.expanded_drawdown)}</td><td class="num">${pct(r.spotlight_drawdown)}</td></tr>`).join('');
+    const select=(id,focus)=>showTake(rows.find(r=>r.take_id===id)||rows[0],focus);
+    document.querySelectorAll('[data-expanded-take]').forEach(button=>button.onclick=()=>select(button.dataset.expandedTake,true));
+    take.onchange=()=>select(take.value,false);
+    select(take.value,false);
+  };
+  if([...selector.options].some(option=>option.value===selectedDate))selector.value=selectedDate;
+  if([...take.options].some(option=>option.value===selectedTake))take.value=selectedTake;
+  selector.onchange=render;
+  render();
+}
+function viewResearch(selectedDate, selectedTake){
+  const eligibleRange=(D.expanded_study?.cohorts||[]).map(c=>c.n_eligible);
+  const expandedCoverage=eligibleRange.length
+    ? `${Math.min(...eligibleRange).toLocaleString()}–${Math.max(...eligibleRange).toLocaleString()} eligible securities across the tested starts.`
+    : '';
+  $('#app').innerHTML=`<section class="band wrap"><div class="page-head"><h1>Expanded-universe research</h1>
+  <p class="lede">Compare ${D.takes.length} Picker portfolios with their spotlight stocks. Start with the longest tested history, then switch dates to see how risk and return change.</p></div>
+  ${expandedStudy()}
+  ${liveBatchStudy()}
+  <section class="result-section"><h2>Data sources and coverage</h2>
+    <div class="source-grid"><article><h3>Expanded stock and fund universe</h3>
+      <p>${expandedCoverage} Nasdaq Trader supplies the additional US listings. Yahoo Finance supplies weekly adjusted prices and traded value starting in October 2024. The listing snapshot omits companies that had already disappeared.</p>
+      <a href="https://www.nasdaqtrader.com/Trader.aspx?id=SymbolDirDefs">Nasdaq Trader listing directory</a> ·
+      <a href="https://help.yahoo.com/kb/SLN2311.html">Yahoo Finance historical data</a></article></div>
+  </section></section>`;
+  bindLiveBatch();
+  bindExpandedStudy(selectedDate, selectedTake);
+}
+
+/* ---------- Write a take: Claude maps the chain, the browser backtests deep vs spotlight ---------- */
+const EX=["Robotaxis go mainstream: own the sensors, chips and mapping behind them, not just Tesla.","Water scarcity becomes the next energy crisis: pumps, membranes, meters and treatment chemicals.","Humanoid robots move into factories: actuators, reducers, sensors and batteries.","Quantum computing reaches useful scale: cryogenics, lasers, control electronics and photonics."];
+function viewWrite(){
+  const offline=!localClaude&&!sampleFn;
+  const dates=localClaude&&coverage?Object.keys(coverage).sort():D.cohorts.map(c=>c.as_of);
+  const defaultDate=localClaude&&coverage?dates[0]:dates.find(isClean)||dates[0];
+  const describeCoverage=date=>{
+    const row=coverage?.[date];
+    const recorded=D.eligible[date]||[], stocks=recorded.filter(t=>D.universe[t]?.cls==='stock').length;
+    const figures=row||{total:recorded.length,stocks,etfs:recorded.length-stocks,added:0};
+    const metrics=[['Eligible',figures.total],['Stocks',figures.stocks],['ETFs and funds',figures.etfs]];
+    return `<dl class="coverage-stats">${metrics.map(([label,count])=>`<div><dt>${label}</dt><dd>${count.toLocaleString()}</dd></div>`).join('')}</dl>
+      <p class="cap">${figures.added?`${figures.added.toLocaleString()} added US listings passed the screen.`:'Recorded study universe.'}</p>`;
+  };
+  $('#app').innerHTML=`<section class="band wrap workshop"><div class="page-head"><h1>Write a take</h1>
+    <p class="lede">Map the businesses behind your idea and compare them with the headline stocks.</p></div>
+  ${offline?`<section class="expanded-study"><h2>Use Claude with the expanded universe</h2>
+      ${localSetup('write')}
+      <p class="cap">Paste your Claude Console API key in the local app and click Map the supply chain.</p></section>
+      <details class="audit work-tools"><summary>Manual JSON tools for the archived listings</summary>`:''}
+  <div class="workbench">
+    <div class="work-card">
+      <label for="tk">Investment thesis</label>
+      <p class="cap">Name the product or buyer and explain what changes. Add geography or timing when it matters.</p>
+      <textarea id="tk" maxlength="1500" placeholder="e.g. Long lead times for transformers lift demand for North American grid-equipment suppliers."></textarea>
+      <div class="chips2" role="group" aria-label="Example ideas">${['Robotaxis','Water scarcity','Humanoid robots','Quantum computing'].map((label,i)=>`<button type="button" data-ex="${i}">${label}</button>`).join('')}</div>
+    </div>
+    <div class="work-card">
+      <div class="field"><label for="dt">Backtest start date</label>
+        <select id="dt">${dates.map(d=>`<option value="${d}" ${d===defaultDate?'selected':''}>${fmtD(d)}</option>`).join('')}</select>
+        <div id="coverage" class="coverage-card" aria-live="polite"></div></div>
+      ${browserKey?`<div class="field"><label for="api-key">Claude API key</label>
+        <input id="api-key" type="password" maxlength="1024" autocomplete="off" spellcheck="false" placeholder="Paste your Claude Console key">
+        <p class="cap" style="margin-top:5px">Used for one request and cleared when you submit. <a href="${keyGuide}" target="_blank" rel="noopener noreferrer">Get a Claude API key</a>.</p></div>`:''}
+      <button class="btn run" id="go" ${offline?'hidden':''}>Map the supply chain</button>
+      <p id="st" class="run-status" aria-live="polite">${localClaude?'Your thesis and the eligible tickers go to Claude.':sampleFn?'':'Start the local app for live mapping or use the tools below.'}</p>
+    </div>
+  </div>
+  <details class="audit work-tools" ${localClaude||sampleFn?'':'open'}><summary>Copy a prompt or paste model JSON</summary>
+    <div class="action-row"><button class="btn ghost" id="cp">${coverage?.[dates.at(-1)]?.added?'Copy recorded-universe prompt':'Copy the prompt'}</button></div>
+    <textarea id="prompt-preview" aria-label="Prompt to copy manually" readonly hidden></textarea>
+    <textarea id="js" aria-label="Model JSON" placeholder='{"title": …, "spotlight": […], "layers": […]}'></textarea>
+    <button class="btn ghost" id="run">Backtest this JSON</button>
+  </details>${offline?'</details>':''}</section><section class="band wrap" id="res" tabindex="-1" aria-label="Portfolio backtest"></section>`;
+  const updateCoverage=()=>{$('#coverage').innerHTML=describeCoverage($('#dt').value);};
+  $('#dt').addEventListener('change',updateCoverage);
+  updateCoverage();
+  if(spaceTake){$('#tk').value=takeDraft;$('#tk').oninput=()=>{takeDraft=$('#tk').value};}
+  document.querySelectorAll('[data-ex]').forEach(button=>button.onclick=()=>{
+    $('#tk').value=EX[+button.dataset.ex];
+    if(spaceTake)takeDraft=$('#tk').value;
+  });
+  const prompt=()=>{const d=$('#dt').value,el=D.eligible[d];return D.meta.prompt.replace(/^You are [^']+/, 'You are Picker').replaceAll('{as_of}',d).replace('{author}','a Picker user').replace('{take}',$('#tk').value.trim()).replace('{universe}',el.map(t=>`${t} | ${D.universe[t].name} | ${D.universe[t].cls} | ${D.universe[t].sector} | ${D.universe[t].cur}`).join('\n')).replaceAll('{{','{').replaceAll('}}','}')+'\n\n'+(D.meta.live_research||'')};
+  $('#cp').onclick=async()=>{if(!$('#tk').value.trim()){$('#st').textContent='Write a take first.';return}try{await navigator.clipboard.writeText(prompt());$('#st').textContent='Prompt copied.'}catch(e){const field=$('#prompt-preview');field.hidden=false;field.value=prompt();field.focus();field.select();$('#st').textContent='Copy the selected prompt manually.'}};
+  $('#run').onclick=()=>{try{showMine(parse($('#js').value),$('#dt').value,$('#tk').value)}catch(e){$('#st').textContent='Could not read that JSON: '+e.message}};
+  $('#go').onclick=async()=>{
+    if(!$('#tk').value.trim()){$('#st').textContent='Write a take first.';return}
+    if(!sampleFn&&!localClaude){$('#st').textContent='Claude is not available on this copy of the page. Use “Copy the prompt” and paste the answer below.';return}
+    const button=$('#go'), status=$('#st'), take=$('#tk').value.trim(), date=$('#dt').value;
+    const keyField=$('#api-key'), apiKey=keyField?.value.trim();
+    if(keyField&&!apiKey){status.textContent='Paste your Claude API key first.';keyField.focus();return;}
+    if(keyField)keyField.value='';
+    button.disabled=true;status.textContent='Claude is mapping the supply chain…';
+    try{
+      let answer,extensions={},eligibleCount=null;
+      if(localClaude){
+        const response=await fetch('/api/map',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({take,as_of:date,...(apiKey?{api_key:apiKey}:{})})});
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error);
+        answer=data.answer;
+        extensions=data.extensions||{};
+        eligibleCount=data.eligible_count??null;
+      }else{
+        const response=await sampleFn(prompt(),{modelTier:'default'});
+        answer=parse(response.text);
+      }
+      if(button.isConnected)showMine(answer,date,take,true,extensions,eligibleCount);
+      else saveRun(answer,date,take,extensions,eligibleCount);
+    }catch(e){status.textContent=e.code==='rate_limited'?'Too many requests just now. Try again in a minute.':(e.message||'Try again shortly.')}
+    finally{button.disabled=false}
+  };
+  try{
+    const saved=JSON.parse(sessionStorage.getItem('picker.latestRun.v1'));
+    if(saved&&dates.includes(saved.date)){
+      $('#tk').value=saved.take;
+      $('#dt').value=saved.date;
+      updateCoverage();
+      showMine(saved.answer,saved.date,saved.take,false,saved.extensions,saved.eligibleCount);
+    }
+  }catch(e){if($('#res'))$('#res').innerHTML='';}
+}
+function parse(text){const m=String(text).match(/\{[\s\S]*\}/);if(!m)throw new Error('no JSON object found');return JSON.parse(m[0])}
+function validate(raw,d,extensions={}){
+  const el=new Set([...(D.eligible[d]||[]),...Object.keys(extensions)]),seen=new Set(),bad=[];const layers=[];
+  const fix=t=>{t=String(t||'').toUpperCase().trim();return el.has(t)?t:(el.has(t.replace('.','-'))?t.replace('.','-'):t)};
+  for(const l of raw.layers||[]){const role=String(l.role||'long').toLowerCase();if(!['long','short','hedge'].includes(role))continue;
+    const h=[];for(const x of l.holdings||[]){const t=fix(x.ticker);if(!el.has(t)){bad.push(t);continue}if(seen.has(t))continue;seen.add(t);h.push({t,why:String(x.why||''),exposure:['direct','adjacent','proxy'].includes(x.exposure)?x.exposure:'',
+      verify:typeof x.verify==='string'?x.verify:'',caveat:typeof x.caveat==='string'?x.caveat:''})}
+    if(h.length)layers.push({tier:+l.tier||null,name:String(l.name||role),role,budget:Math.max(0,+l.budget||0),bottleneck:String(l.bottleneck||''),rationale:String(l.rationale||''),holdings:h})}
+  if(!layers.some(l=>l.role==='long'))throw new Error('no valid long holdings in the answer');
+  const cash=Math.min(Math.max(+raw.cash||0,0),.1),nl=layers.filter(l=>l.role!=='short'),gl=nl.reduce((a,l)=>a+l.budget,0);
+  nl.forEach(l=>l.budget=(gl?l.budget/gl:1/nl.length)*(1-cash));
+  const t1=layers.filter(l=>l.role==='long'&&l.tier===1).reduce((a,l)=>a+l.budget,0),dp=layers.filter(l=>l.role==='long'&&l.tier>1),ds=dp.reduce((a,l)=>a+l.budget,0);
+  if(t1>.25&&ds>0){const ex=t1-.25;layers.filter(l=>l.role==='long'&&l.tier===1).forEach(l=>l.budget*=.25/t1);dp.forEach(l=>l.budget+=ex*l.budget/ds)}
+  const sh=layers.filter(l=>l.role==='short').reduce((a,l)=>a+l.budget,0);if(sh>.5)layers.filter(l=>l.role==='short').forEach(l=>l.budget*=.5/sh);
+  const spotlight=[...new Set((raw.spotlight||[]).map(fix).filter(t=>el.has(t)&&D.universe[t]?.cls==='stock'))];
+  return{title:String(raw.title||'Your take'),thesis:String(raw.thesis||''),spotlight,layers,cash,risks:(raw.key_risks||[]).map(String),invalidation:String(raw.invalidation||''),bad};
+}
+function sd(a){const v=a.filter(x=>x!=null);if(v.length<4)return null;const m=v.reduce((p,q)=>p+q,0)/v.length;return Math.sqrt(v.reduce((p,q)=>p+(q-m)**2,0)/(v.length-1))}
+function backtest(th,d,cap=.25,end=D.weeks.length-1){
+  /* same rules as the Python engine, with inverse-volatility sizing: weights set at week t from data up to t, earn week t+1 */
+  const s=D.weeks.indexOf(d),n=end+1,R=D.R;let w={},nav=[1],v=1;
+  const cost=t=>(D.universe[t]?.cur&&D.universe[t].cur!=='USD'?D.meta.cost_bps_foreign:D.meta.cost_bps)/1e4;
+  for(let k=s;k<n-1;k++){
+    let tc=0;
+    if((k-s)%4===0){const tgt={};let left=th.cash;
+      for(const l of th.layers){const ok=l.holdings.map(h=>h.t).filter(t=>R[t]?.[k]!=null);if(!ok.length){if(l.role!=='short')left+=l.budget;continue}
+        const iv=ok.map(t=>{const z=sd(R[t].slice(Math.max(0,k-25),k+1));return 1/(z||.04)}),S=iv.reduce((a,b)=>a+b,0);
+        let ws=iv.map(x=>x/S);const fc=Math.min(1,cap/(l.budget||1));for(let it=0;it<30;it++){const ex=ws.reduce((a,x)=>a+Math.max(0,x-fc),0);if(ex<1e-9)break;const und=ws.map(x=>x<fc);const us=ws.reduce((a,x,i)=>a+(und[i]?x:0),0);ws=ws.map((x,i)=>x>fc?fc:und[i]&&us>0?x+ex*x/us:x)}
+        const used=ws.reduce((a,b)=>a+b,0);if(l.role!=='short')left+=l.budget*(1-used);
+        ok.forEach((t,i)=>tgt[t]=(tgt[t]||0)+(l.role==='short'?-1:1)*l.budget*ws[i])}
+      const shortProceeds=Object.values(tgt).filter(x=>x<0).reduce((a,x)=>a-x,0);
+      tgt.BIL=(tgt.BIL||0)+left+shortProceeds;
+      for(const t of new Set([...Object.keys(tgt),...Object.keys(w)]))if(t!=='BIL')tc+=Math.abs((tgt[t]||0)-(w[t]||0))*cost(t);
+      w=tgt}
+    let rp=0;const r={};for(const t in w){r[t]=R[t]?.[k+1]??0;rp+=w[t]*r[t]}
+    const short=Object.values(w).filter(x=>x<0).reduce((a,x)=>a-x,0);
+    const fees=tc+short*D.meta.borrow_bps/1e4/52, growth=1+rp-fees;
+    v*=growth;nav.push(v);
+    for(const t in w)w[t]=(w[t]*(1+r[t])-(t==='BIL'?fees:0))/growth}
+  for(const l of th.layers)for(const h of l.holdings)h.w=w[h.t]??0;
+  return{nav,start:s};
+}
+function stats(nav,s){const ex=[];for(let i=1;i<nav.length;i++)ex.push(nav[i]/nav[i-1]-1);const m=ex.reduce((a,b)=>a+b,0)/ex.length,v=sd(ex);let pk=1,dd=0;for(const x of nav){pk=Math.max(pk,x);dd=Math.min(dd,x/pk-1)}return{ret:nav.at(-1)-1,vol:v*Math.sqrt(52),mdd:dd}}
+function spotlightPortfolio(tickers){
+  return {layers:[{tier:1,name:'Spotlight',role:'long',budget:.95,holdings:tickers.map(t=>({t}))}],cash:.05};
+}
+
+function portfolioHistory(el, selections, published, decision, opts={}){
+  const at=D.weeks.indexOf(decision);
+  const cohorts=Object.values(selections).flat();
+  const tickers=new Set(cohorts.flatMap(th=>th.layers.flatMap(layer=>layer.holdings.map(h=>h.t))));
+  const symbols=[...tickers];
+  const start=symbols.length?D.weeks.findIndex((_,index)=>
+    index<at&&symbols.every(t=>Number.isFinite(D.R[t]?.[index]))
+  ):-1;
+  const canReplay=start>=0&&at>start;
+  const before=canReplay?Object.fromEntries(Object.entries(selections).map(([key,baskets])=>{
+    const navs=baskets.map(th=>backtest(structuredClone(th),D.weeks[start],.25,at).nav);
+    const average=[1];
+    for(let i=1;i<=at-start;i++){
+      const avg=navs.reduce((sum,nav)=>sum+nav[i]/nav[i-1]-1,0)/navs.length;
+      average.push(average.at(-1)*(1+avg));
+    }
+    return [key,average];
+  })):{};
+  const controls=document.createElement('div');
+  controls.className='history-tools';
+  const caption=document.createElement('p');
+  caption.className='cap history-caption';
+  el.after(caption);
+  if(canReplay){
+    controls.innerHTML='<label>Chart range <select aria-label="Chart range"><option value="all">Earliest shared history</option><option value="official">Backtest window</option></select></label>';
+    el.before(controls);
+  }
+  const render=()=>{
+    const full=canReplay&&controls.querySelector('select').value==='all';
+    const series=Object.entries(published).map(([k,nav])=>{
+      if(!full)return {k,v:nav};
+      const pre=before[k];
+      return {k,v:[...pre,...nav.slice(1).map(value=>pre.at(-1)*value)]};
+    });
+    chart(el,series,full?start:at,full?{studyStart:decision}:opts);
+    caption.textContent=full
+      ? 'The earlier segment replays the later-selected holdings in hindsight from the first shared usable week. Cumulative returns are measured from the first point. The cards and research tables use the original backtest window.'
+      : 'Returns are measured from the selected backtest start. The cards and research tables use this window.';
+  };
+  if(canReplay)controls.querySelector('select').onchange=render;
+  render();
+}
+
+function archivedHistory(el,baskets,nav,decision,opts={}){
+  const selections={
+    deep:baskets,
+    spotlight:baskets.map(b=>spotlightPortfolio(b.spotlight)),
+  };
+  portfolioHistory(el,selections,Object.fromEntries(MATCHUP_SERIES.map(k=>[k,[1,...nav[k]]])),decision,opts);
+}
+
+function saveRun(answer,date,take,extensions={},eligibleCount=null){
+  try{sessionStorage.setItem('picker.latestRun.v1',JSON.stringify({answer,date,take,extensions,eligibleCount}));}catch(e){}
+}
+function showMine(raw,d,text,focus=true,extensions={},eligibleCount=null){
+  if(raw.research_status==='insufficient'){
+    if(typeof raw.reason!=='string'||!raw.reason.trim())throw new Error('The model gave no explanation for the missing coverage.');
+    saveRun(raw,d,text,extensions,eligibleCount);
+    $('#st').textContent='Picker could not build a credible portfolio for this take.';
+    const result=$('#res'),questions=Array.isArray(raw.questions)?raw.questions.filter(q=>typeof q==='string'):[];
+    result.innerHTML=`<div class="result-heading"><h2>${esc(raw.title||'More detail needed')}</h2><p>${esc(raw.reason)}</p>
+      ${questions.length?`<ul>${questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}</div>`;
+    if(focus){result.focus({preventScroll:true});result.scrollIntoView();}
+    return;
+  }
+  for(const [ticker,entry] of Object.entries(extensions)){
+    if(Object.hasOwn(D.universe,ticker))continue;
+    D.universe[ticker]={name:entry.name,sector:entry.sector,cls:entry.asset_class,cur:entry.currency};
+    D.R[ticker]=entry.returns;
+  }
+  const th=validate(raw,d,extensions),bt=backtest(th,d);
+  const spT=spotlightPortfolio(th.spotlight);
+  const bs=th.spotlight.length?backtest(spT,d,Math.max(.25,.95/th.spotlight.length)):null;
+  const a=stats(bt.nav),b=bs?stats(bs.nav):{};
+  saveRun(raw,d,text,extensions,eligibleCount);
+  $('#st').textContent='Portfolio backtest ready.';
+  const result=$('#res'),view={...th,start:bt.start+1};
+  result.innerHTML=`<div class="result-heading"><h2>${esc(th.title)}</h2><p class="quote">“${esc(text)}”</p></div>
+    ${resultPeriod(d,D.meta.data_end)}${eligibleCount?`<p class="cap">Looked across ${eligibleCount.toLocaleString()} eligible securities for this start date.</p>`: ''}${resultNav()}${resultMetrics(a,b)}${dollarDrawdownPanel()}
+    <div class="result-plot" data-result-section="backtest" tabindex="-1"><h3>Cumulative return</h3>${legend(bs?['deep','spotlight']:['deep'])}<div class="fig" id="f3"></div>${chartGuide}</div>
+    <p class="note">This retrospective practice backtest uses weekly historical prices and modeled trading costs.</p>
+    <section class="result-section" data-result-section="chain" tabindex="-1"><h2>Supply-chain map</h2>${th.thesis?`<p>${esc(th.thesis)}</p>`:''}
+    ${Array.isArray(raw.assumptions)&&raw.assumptions.length?`<h3>Assumptions</h3><ul>${raw.assumptions.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
+    ${raw.research_status==='mapped'?'<p class="cap">Exposure labels and company rationales are model assessments. Use the verification notes to check each link.</p>':''}${ladder(view,bt.start+1)}
+      ${th.bad.length?`<p class="note">Excluded from this backtest: ${th.bad.map(esc).join(', ')}.</p>`:''}
+    </section>
+    <section class="result-section" data-result-section="holdings" tabindex="-1"><h2>Holdings by tier</h2>${holdingsCaption}<div style="margin-top:12px">${holdingsTable(view,bt.start+1)}</div></section>
+    ${th.risks.length||th.invalidation?`<section class="result-section"><h2>Risks and thesis checks</h2>
+      ${th.risks.length?`<ul>${th.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+      ${th.invalidation?`<p><b>What would invalidate it</b> · ${esc(th.invalidation)}</p>`:''}</section>`:''}
+    <p class="cap">Practice sizing uses 26-week inverse volatility, a four-week rebalance, a 25% supply-chain position cap and one-way trading costs of ${D.meta.cost_bps} bps for USD quotes and ${D.meta.cost_bps_foreign} bps for other quotes. The spotlight cap is relaxed when fewer than four names are available so its target stock exposure can reach 95%.</p>`;
+  bindResultNav(result);
+  bindDollarDrawdown(result.querySelector('[data-dollar-risk]'),()=>[a.mdd,b.mdd]);
+  const selections=bs?{deep:[th],spotlight:[spT]}:{deep:[th]};
+  const nav=bs?{deep:bt.nav,spotlight:bs.nav}:{deep:bt.nav};
+  portfolioHistory($('#f3'),selections,nav,d);
+  if(focus){result.focus({preventScroll:true});result.scrollIntoView();}
+}
+
+
+/* ---------- Regenerate: send the pipeline's exact prompts to Claude and store the answers for the study ---------- */
+let regenStop=false;
+async function viewRegen(){
+  $('#app').innerHTML=`<section class="band wrap" style="max-width:900px"><h1>Regenerate the agent’s answers.</h1>
+  <p class="lede">This sends the study’s exact prompt for each take and start date to Claude, one at a time, and saves every answer so the Python pipeline can use it. Expect about 30–60 seconds per answer. It stops at the first error; press the button again to continue where it stopped.</p>
+  <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="rg">Regenerate missing answers</button><button class="btn ghost" id="rgs">Stop after this one</button><button class="btn ghost" id="rga">Redo all 32</button></p>
+  <p id="rst" aria-live="polite" style="color:var(--slate)">Loading the prompts…</p>
+  <div class="scroll"><table><thead><tr><th>Take</th><th>Start</th><th>Status</th></tr></thead><tbody id="rtb"></tbody></table></div></section>`;
+  const P=D.study_prompts;
+  if(!P){$('#rst').textContent='The study prompts are unavailable in this build.';return}
+  const db=await (window.claude?.use?.('db')??Promise.resolve(null)).catch(()=>null);
+  if(!db){$('#rst').textContent='Saving answers needs the hosted page, opened while signed in.';return}
+  if(!sampleFn){$('#rst').textContent='Claude is not available on this copy of the page.';return}
+  const keys=Object.keys(P),ref=k=>db.doc('regen/'+k.replace('|','__')),st={};
+  const draw=()=>{$('#rtb').innerHTML=keys.map(k=>{const [t,d]=k.split('|');const v=st[k]||'checking';return `<tr><td>${esc(t)}</td><td>${fmtD(d)}</td><td style="color:${v==='saved'?'var(--up)':v.startsWith('error')?'var(--dn)':'var(--slate)'}">${esc(v)}</td></tr>`}).join('');const n=keys.filter(k=>st[k]==='saved').length;$('#rst').textContent=`${n} of ${keys.length} answers saved.`};
+  for(const k of keys){try{const s=await ref(k).get();st[k]=s.exists && !s.data?.truncated?'saved':'missing'}catch(e){st[k]='missing'}}
+  draw();
+  const run=async(all)=>{regenStop=false;$('#rg').disabled=$('#rga').disabled=true;
+    for(const k of keys){if(regenStop)break;if(!all&&st[k]==='saved')continue;
+      st[k]='asking Claude…';draw();
+      try{const r=await sampleFn(P[k],{modelTier:'default',cache:false});
+        if(r.truncated)throw Object.assign(new Error('Truncated response'),{code:'truncated'});
+        parse(r.text);
+        await ref(k).set({key:k,text:r.text,truncated:false,tier:r.modelTierApplied||null,at:new Date().toISOString(),promptChars:P[k].length});
+        st[k]='saved';draw();
+      }catch(e){st[k]='error: '+(e.code||'unknown');draw();$('#rst').textContent+=e.code==='rate_limited'?' Claude’s usage limit was reached; try again later.':e.code==='not_granted'?' Claude access was not allowed for this page.':' Stopped at the first error; press the button to continue.';break}}
+    $('#rg').disabled=$('#rga').disabled=false};
+  $('#rg').onclick=()=>run(false);$('#rga').onclick=()=>run(true);$('#rgs').onclick=()=>{regenStop=true;$('#rst').textContent+=' Stopping after the current answer.'};
+}
+
+function route(){
+  if(!D)return;const h=location.hash.slice(1)||(D.expanded_study?.rows?.length?'research':'home');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',h===a.dataset.v||((h==='takes'||h.startsWith('take-'))&&a.dataset.v==='research')));
+  if(h.startsWith('take-')){
+    const [id,date]=h.slice(5).split('/');
+    if(D.expanded_study?.rows?.length)viewResearch(date,id);
+    else {
+      if(D.cohorts.some(c=>c.as_of===date))cohort=date;
+      viewTake(id);
+    }
+  }else if(h==='regenerate')viewRegen();else if(h==='takes')D.expanded_study?.rows?.length?viewResearch():viewTakes();else if(h==='write')viewWrite();else if(h==='research')viewResearch();else viewHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+load().catch(e=>{$('#app').innerHTML=`<div class="band wrap"><p>Could not load the data: ${esc(e.message)}</p></div>`});
+}
+</script></body></html>

@@ -1,0 +1,517 @@
+ticker,name,type,currency,gmtoffset,exchange,first_trade
+QQQ,"Invesco QQQ Trust",ETF,USD,-18000,"NasdaqGM",1999-03-10
+IWM,"iShares Russell 2000 ETF",ETF,USD,-18000,"NYSEArca",2000-05-26
+SPY,"State Street SPDR S&P 500 ETF Trust",ETF,USD,-18000,"NYSEArca",1993-01-29
+IEF,"iShares 7-10 Year Treasury Bond ETF",ETF,USD,-18000,"NasdaqGM",2002-07-30
+BIL,"State Street SPDR Bloomberg 1-3 Month T-Bill ETF",ETF,USD,-18000,"NYSEArca",2007-05-30
+RSP,"Invesco S&P 500 Equal Weight ETF",ETF,USD,-18000,"NYSEArca",2003-05-01
+SHV,"iShares 0–1 Year Treasury Bond ETF",ETF,USD,-18000,"NYSE",2007-01-11
+TLT,"iShares 20+ Year Treasury Bond ETF",ETF,USD,-18000,"NasdaqGM",2002-07-30
+SH,"ProShares Short S&P500",ETF,USD,-18000,"NYSEArca",2006-06-21
+SQQQ,"ProShares UltraPro Short QQQ",ETF,USD,-18000,"NasdaqGM",2010-02-11
+SOXS,"Direxion Daily Semiconductor Bear 3X Shares",ETF,USD,-18000,"NYSEArca",2010-03-11
+PSQ,"ProShares Short QQQ",ETF,USD,-18000,"NYSEArca",2006-06-21
+GLD,"SPDR Gold Shares",ETF,USD,-18000,"NYSEArca",2004-11-18
+XLK,"State Street Technology Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+XLE,"State Street Energy Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+XLF,"State Street Financial Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+XLC,"State Street Communication Services Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",2018-06-19
+XLRE,"State Street Real Estate Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",2015-10-08
+XLB,"State Street Materials Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+XLV,"State Street Health Care Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+XLI,"State Street Industrial Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+XLU,"State Street Utilities Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+XLP,"State Street Consumer Staples Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+XLY,"State Street Consumer Discretionary Select Sector SPDR ETF",ETF,USD,-18000,"NYSEArca",1998-12-22
+SMH,"VanEck Semiconductor ETF",ETF,USD,-18000,"NasdaqGM",2000-06-05
+TAN,"Invesco Solar ETF",ETF,USD,-18000,"NYSEArca",2008-04-15
+SOXX,"iShares Semiconductor ETF",ETF,USD,-18000,"NasdaqGM",2001-07-13
+LIT,"Global X Lithium & Battery Tech ETF",ETF,USD,-18000,"NYSEArca",2010-07-23
+IBB,"iShares Biotechnology ETF",ETF,USD,-18000,"NasdaqGM",2001-02-12
+ITA,"iShares U.S. Aerospace & Defense ETF",ETF,USD,-18000,"Cboe US",2006-05-05
+ICLN,"iShares Global Clean Energy ETF",ETF,USD,-18000,"NasdaqGM",2008-06-25
+XBI,"State Street SPDR S&P Biotech ETF",ETF,USD,-18000,"NYSEArca",2006-02-06
+URA,"Global X Uranium ETF",ETF,USD,-18000,"NYSEArca",2010-11-05
+BOTZ,"Global X Robotics & Artificial Intelligence ETF",ETF,USD,-18000,"NasdaqGM",2016-09-13
+CIBR,"First Trust NASDAQ Cybersecurity ETF",ETF,USD,-18000,"NasdaqGM",2015-07-07
+XHB,"State Street SPDR S&P Homebuilders ETF",ETF,USD,-18000,"NYSEArca",2006-02-06
+HACK,"Amplify Cybersecurity ETF",ETF,USD,-18000,"NYSEArca",2014-11-12
+JETS,"U.S. Global Jets ETF",ETF,USD,-18000,"NYSEArca",2015-04-30
+ARKK,"ARK Innovation ETF",ETF,USD,-18000,"Cboe US",2014-10-31
+KRE,"State Street SPDR S&P Regional Banking ETF",ETF,USD,-18000,"NYSEArca",2006-06-22
+PBJ,"Invesco Food & Beverage ETF",ETF,USD,-18000,"NYSEArca",2005-06-23
+AMD,"Advanced Micro Devices, Inc.",EQUITY,USD,-18000,"NasdaqGS",1980-03-17
+NLR,"VanEck Uranium and Nuclear ETF",ETF,USD,-18000,"NYSEArca",2007-08-15
+IYT,"iShares U.S. Transportation ETF",ETF,USD,-18000,"Cboe US",2004-01-02
+NVDA,"NVIDIA Corporation",EQUITY,USD,-18000,"NasdaqGS",1999-01-22
+COPX,"Global X Copper Miners ETF",ETF,USD,-18000,"NYSEArca",2010-04-20
+AVGO,"Broadcom Inc.",EQUITY,USD,-18000,"NasdaqGS",2009-08-06
+TSM,"Taiwan Semiconductor Manufacturing Company Limited",EQUITY,USD,-18000,"NYSE",1997-10-09
+LRCX,"Lam Research Corporation",EQUITY,USD,-18000,"NasdaqGS",1984-05-04
+ASML,"ASML Holding N.V.",EQUITY,USD,-18000,"NasdaqGS",1995-03-15
+MRVL,"Marvell Technology, Inc.",EQUITY,USD,-18000,"NasdaqGS",2000-06-30
+AMAT,"Applied Materials, Inc.",EQUITY,USD,-18000,"NasdaqGS",1980-03-17
+KLAC,"KLA Corporation",EQUITY,USD,-18000,"NasdaqGS",1980-10-08
+INTC,"Intel Corporation",EQUITY,USD,-18000,"NasdaqGS",1980-03-17
+QCOM,"QUALCOMM Incorporated",EQUITY,USD,-18000,"NasdaqGS",1991-12-13
+MU,"Micron Technology, Inc.",EQUITY,USD,-18000,"NasdaqGS",1984-06-01
+META,"Meta Platforms, Inc.",EQUITY,USD,-18000,"NasdaqGS",2012-05-18
+AMZN,"Amazon.com, Inc.",EQUITY,USD,-18000,"NasdaqGS",1997-05-15
+SMCI,"Super Micro Computer, Inc.",EQUITY,USD,-18000,"NasdaqGS",2007-03-29
+GOOGL,"Alphabet Inc.",EQUITY,USD,-18000,"NasdaqGS",2004-08-19
+ANET,"Arista Networks, Inc.",EQUITY,USD,-18000,"NYSE",2014-06-06
+MSFT,"Microsoft Corporation",EQUITY,USD,-18000,"NasdaqGS",1986-03-13
+ORCL,"Oracle Corporation",EQUITY,USD,-18000,"NYSE",1986-03-12
+AAPL,"Apple Inc.",EQUITY,USD,-18000,"NasdaqGS",1980-12-12
+PLTR,"Palantir Technologies Inc.",EQUITY,USD,-18000,"NasdaqGS",2020-09-30
+SNOW,"Snowflake Inc.",EQUITY,USD,-18000,"NYSE",2020-09-16
+VST,"Vistra Corp.",EQUITY,USD,-18000,"NYSE",2016-10-05
+CEG,"Constellation Energy Corporation",EQUITY,USD,-18000,"NasdaqGS",2022-01-19
+VRT,"Vertiv Holdings Co",EQUITY,USD,-18000,"NYSE",2018-08-02
+PWR,"Quanta Services, Inc.",EQUITY,USD,-18000,"NYSE",1998-02-12
+ETN,"Eaton Corporation plc",EQUITY,USD,-18000,"NYSE",1972-06-01
+NEE,"NextEra Energy, Inc.",EQUITY,USD,-18000,"NYSE",1973-02-21
+GEV,"GE Vernova Inc.",EQUITY,USD,-18000,"NYSE",2024-03-27
+EQIX,"Equinix, Inc.",EQUITY,USD,-18000,"NasdaqGS",2000-08-11
+LEU,"Centrus Energy Corp.",EQUITY,USD,-18000,"NYSE",1998-07-23
+BWXT,"BWX Technologies, Inc.",EQUITY,USD,-18000,"NYSE",2010-08-02
+SCCO,"Southern Copper Corporation",EQUITY,USD,-18000,"NYSE",1996-01-05
+CCJ,"Cameco Corporation",EQUITY,USD,-18000,"NYSE",1996-03-14
+FCX,"Freeport-McMoRan Inc.",EQUITY,USD,-18000,"NYSE",1995-07-10
+DLR,"Digital Realty Trust, Inc.",EQUITY,USD,-18000,"NYSE",2004-10-29
+SMR,"NuScale Power Corporation",EQUITY,USD,-18000,"NYSE",2022-03-01
+OKLO,"Oklo Inc.",EQUITY,USD,-18000,"NYSE",2021-07-08
+KHC,"The Kraft Heinz Company",EQUITY,USD,-18000,"NYSE",2015-07-06
+NVO,"Novo Nordisk A/S",EQUITY,USD,-18000,"NYSE",1981-04-30
+GIS,"General Mills, Inc.",EQUITY,USD,-18000,"NYSE",1980-03-17
+HSY,"The Hershey Company",EQUITY,USD,-18000,"NYSE",1980-03-17
+LLY,"Eli Lilly and Company",EQUITY,USD,-18000,"NYSE",1972-06-01
+MDLZ,"Mondelez International, Inc.",EQUITY,USD,-18000,"NasdaqGS",2001-06-13
+CELH,"Celsius Holdings, Inc.",EQUITY,USD,-18000,"NasdaqCM",2007-01-22
+KDP,"Keurig Dr Pepper Inc.",EQUITY,USD,-18000,"NasdaqGS",2008-05-07
+CPB,"The Campbell's Company",EQUITY,USD,-18000,"NasdaqGS",1973-02-21
+CAG,"Conagra Brands, Inc.",EQUITY,USD,-18000,"NYSE",1980-03-17
+PEP,"PepsiCo, Inc.",EQUITY,USD,-18000,"NasdaqGS",1972-06-01
+KO,"The Coca-Cola Company",EQUITY,USD,-18000,"NYSE",1962-01-02
+PG,"The Procter & Gamble Company",EQUITY,USD,-18000,"NYSE",1962-01-02
+MNST,"Monster Beverage Corporation",EQUITY,USD,-18000,"NasdaqGS",1985-12-09
+PODD,"Insulet Corporation",EQUITY,USD,-18000,"NasdaqGS",2007-05-15
+DXCM,"DexCom, Inc.",EQUITY,USD,-18000,"NasdaqGS",2005-04-14
+ISRG,"Intuitive Surgical, Inc.",EQUITY,USD,-18000,"NasdaqGS",2000-06-16
+LHX,"L3Harris Technologies, Inc.",EQUITY,USD,-18000,"NYSE",1981-12-31
+RTX,"RTX Corporation",EQUITY,USD,-18000,"NYSE",1962-04-02
+LMT,"Lockheed Martin Corporation",EQUITY,USD,-18000,"NYSE",1962-01-02
+GD,"General Dynamics Corporation",EQUITY,USD,-18000,"NYSE",1962-01-02
+NOC,"Northrop Grumman Corporation",EQUITY,USD,-18000,"NYSE",1981-12-31
+HII,"Huntington Ingalls Industries, Inc.",EQUITY,USD,-18000,"NYSE",2011-03-22
+KTOS,"Kratos Defense & Security Solutions, Inc.",EQUITY,USD,-18000,"NasdaqGS",1999-11-05
+DG,"Dollar General Corporation",EQUITY,USD,-18000,"NYSE",2009-11-13
+COST,"Costco Wholesale Corporation",EQUITY,USD,-18000,"NasdaqGS",1986-07-09
+ROST,"Ross Stores, Inc.",EQUITY,USD,-18000,"NasdaqGS",1985-08-08
+TJX,"The TJX Companies, Inc.",EQUITY,USD,-18000,"NYSE",1987-06-26
+WMT,"Walmart Inc.",EQUITY,USD,-18000,"NasdaqGS",1972-08-25
+AVAV,"AeroVironment, Inc.",EQUITY,USD,-18000,"NasdaqGS",2007-01-23
+DLTR,"Dollar Tree, Inc.",EQUITY,USD,-18000,"NasdaqGS",1995-03-07
+CRWD,"CrowdStrike Holdings, Inc.",EQUITY,USD,-18000,"NasdaqGS",2019-06-12
+ZS,"Zscaler, Inc.",EQUITY,USD,-18000,"NasdaqGS",2018-03-16
+PANW,"Palo Alto Networks, Inc.",EQUITY,USD,-18000,"NasdaqGS",2012-07-20
+BJ,"BJ's Wholesale Club Holdings, Inc.",EQUITY,USD,-18000,"NYSE",2018-06-28
+KSS,"Kohl's Corporation",EQUITY,USD,-18000,"NYSE",1992-05-19
+M,"Macy's, Inc.",EQUITY,USD,-18000,"NYSE",1992-02-05
+TGT,"Target Corporation",EQUITY,USD,-18000,"NYSE",1973-02-21
+NET,"Cloudflare, Inc.",EQUITY,USD,-18000,"NYSE",2019-09-13
+OKTA,"Okta, Inc.",EQUITY,USD,-18000,"NasdaqGS",2017-04-07
+FTNT,"Fortinet, Inc.",EQUITY,USD,-18000,"NasdaqGS",2009-11-18
+S,"SentinelOne, Inc.",EQUITY,USD,-18000,"NYSE",2021-06-30
+C,"Citigroup Inc.",EQUITY,USD,-18000,"NYSE",1977-01-03
+BAC,"Bank of America Corporation",EQUITY,USD,-18000,"NYSE",1973-02-21
+WFC,"Wells Fargo & Company",EQUITY,USD,-18000,"NYSE",1972-06-01
+JPM,"JPMorgan Chase & Co.",EQUITY,USD,-18000,"NYSE",1980-03-17
+SCHW,"The Charles Schwab Corporation",EQUITY,USD,-18000,"NYSE",1987-09-22
+ACN,"Accenture plc",EQUITY,USD,-18000,"NYSE",2001-07-19
+CTSH,"Cognizant Technology Solutions Corporation",EQUITY,USD,-18000,"NasdaqGS",1998-06-19
+WIT,"Wipro Limited",EQUITY,USD,-18000,"NYSE",2000-10-19
+TRV,"The Travelers Companies, Inc.",EQUITY,USD,-18000,"NYSE",1975-11-17
+INFY,"Infosys Limited",EQUITY,USD,-18000,"NYSE",1999-03-11
+PGR,"The Progressive Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+CB,"Chubb Limited",EQUITY,USD,-18000,"NYSE",1993-03-25
+EPAM,"EPAM Systems, Inc.",EQUITY,USD,-18000,"NYSE",2012-02-08
+NOW,"ServiceNow, Inc.",EQUITY,USD,-18000,"NYSE",2012-06-29
+WDAY,"Workday, Inc.",EQUITY,USD,-18000,"NasdaqGS",2012-10-12
+ADBE,"Adobe Inc.",EQUITY,USD,-18000,"NasdaqGS",1986-08-13
+INTU,"Intuit Inc.",EQUITY,USD,-18000,"NasdaqGS",1993-03-12
+XOM,"ExxonMobil Holdings Corporation",EQUITY,USD,-18000,"NYSE",1962-01-02
+IBM,"International Business Machines Corporation",EQUITY,USD,-18000,"NYSE",1962-01-02
+CRM,"Salesforce, Inc.",EQUITY,USD,-18000,"NYSE",2004-06-23
+UAL,"United Airlines Holdings, Inc.",EQUITY,USD,-18000,"NasdaqGS",2006-02-06
+BKNG,"Booking Holdings Inc.",EQUITY,USD,-18000,"NasdaqGS",1999-03-31
+DAL,"Delta Air Lines, Inc.",EQUITY,USD,-18000,"NYSE",2007-05-03
+MAR,"Marriott International, Inc.",EQUITY,USD,-18000,"NasdaqGS",1998-03-23
+SLB,"SLB N.V.",EQUITY,USD,-18000,"NYSE",1981-12-31
+OXY,"Occidental Petroleum Corporation",EQUITY,USD,-18000,"NYSE",1981-12-31
+CVX,"Chevron Corporation",EQUITY,USD,-18000,"NYSE",1962-01-02
+COP,"ConocoPhillips",EQUITY,USD,-18000,"NYSE",1981-12-31
+ABNB,"Airbnb, Inc.",EQUITY,USD,-18000,"NasdaqGS",2020-12-10
+TSLA,"Tesla, Inc.",EQUITY,USD,-18000,"NasdaqGS",2010-06-29
+RCL,"Royal Caribbean Cruises Ltd.",EQUITY,USD,-18000,"NYSE",1993-04-28
+MA,"Mastercard Incorporated",EQUITY,USD,-18000,"NYSE",2006-05-25
+BRK-B,"Berkshire Hathaway Inc.",EQUITY,USD,-18000,"NYSE",1996-05-09
+V,"Visa Inc.",EQUITY,USD,-18000,"NYSE",2008-03-19
+UNH,"UnitedHealth Group Incorporated",EQUITY,USD,-18000,"NYSE",1984-10-17
+JNJ,"Johnson & Johnson",EQUITY,USD,-18000,"NYSE",1962-01-02
+NFLX,"Netflix, Inc.",EQUITY,USD,-18000,"NasdaqGS",2002-05-23
+UBER,"Uber Technologies, Inc.",EQUITY,USD,-18000,"NYSE",2019-05-10
+CMG,"Chipotle Mexican Grill, Inc.",EQUITY,USD,-18000,"NYSE",2006-01-26
+SBUX,"Starbucks Corporation",EQUITY,USD,-18000,"NasdaqGS",1992-06-26
+DIS,"The Walt Disney Company",EQUITY,USD,-18000,"NYSE",1962-01-02
+HD,"The Home Depot, Inc.",EQUITY,USD,-18000,"NYSE",1981-09-22
+NKE,"NIKE, Inc.",EQUITY,USD,-18000,"NYSE",1980-12-02
+MCD,"McDonald's Corporation",EQUITY,USD,-18000,"NYSE",1966-07-05
+SHOP,"Shopify Inc.",EQUITY,USD,-18000,"NasdaqGS",2015-05-20
+SPCX,"Space Exploration Technologies Corp.",EQUITY,USD,-18000,"NasdaqGS",2026-06-12
+RKLB,"Rocket Lab Corporation",EQUITY,USD,-18000,"NasdaqGS",2020-11-24
+ABBV,"AbbVie Inc.",EQUITY,USD,-18000,"NYSE",2013-01-02
+AMGN,"Amgen Inc.",EQUITY,USD,-18000,"NasdaqGS",1983-06-17
+VKTX,"Viking Therapeutics, Inc.",EQUITY,USD,-18000,"NasdaqCM",2015-04-28
+PFE,"Pfizer Inc.",EQUITY,USD,-18000,"NYSE",1972-06-01
+MRK,"Merck & Co., Inc.",EQUITY,USD,-18000,"NYSE",1962-01-02
+VOYG,"Voyager Technologies, Inc.",EQUITY,USD,-18000,"NYSE",2025-06-11
+FLY,"Firefly Aerospace Inc.",EQUITY,USD,-18000,"NasdaqGM",2025-08-07
+YSS,"York Space Systems, Inc.",EQUITY,USD,-18000,"NYSE",2026-01-29
+KRMN,"Karman Holdings Inc.",EQUITY,USD,-18000,"NYSE",2025-02-13
+PL,"Planet Labs PBC",EQUITY,USD,-18000,"NYSE",2021-04-26
+SPIR,"Spire Global, Inc.",EQUITY,USD,-18000,"NYSE",2020-11-03
+BKSY,"BlackSky Technology Inc.",EQUITY,USD,-18000,"NYSE",2019-12-20
+RDW,"Redwire Corporation",EQUITY,USD,-18000,"NYSE",2021-01-14
+SATL,"Satellogic Inc.",EQUITY,USD,-18000,"NasdaqCM",2021-03-26
+SATS,"Strive, Inc.",EQUITY,USD,-18000,"NasdaqGM",2026-10-20
+LUNR,"Intuitive Machines, Inc.",EQUITY,USD,-18000,"NasdaqGM",2021-11-17
+ASTS,"AST SpaceMobile, Inc.",EQUITY,USD,-18000,"NasdaqGS",2019-11-01
+MDA.TO,"MDA Space Ltd.",EQUITY,CAD,-18000,"Toronto",2021-04-07
+VSAT,"Viasat, Inc.",EQUITY,USD,-18000,"NasdaqGS",1996-12-03
+IRDM,"Iridium Communications Inc.",EQUITY,USD,-18000,"NasdaqGS",2008-03-20
+GSAT,"Globalstar, Inc.",EQUITY,USD,-18000,"NasdaqGS",2006-11-02
+AXTI,"AXT, Inc.",EQUITY,USD,-18000,"NasdaqGS",1998-05-21
+MP,"MP Materials Corp.",EQUITY,USD,-18000,"NYSE",2020-06-22
+VNP.TO,"5N Plus Inc.",EQUITY,CAD,-18000,"Toronto",2007-12-20
+TECK,"Teck Resources Limited",EQUITY,USD,-18000,"NYSE",2002-07-18
+ATI,"ATI Inc.",EQUITY,USD,-18000,"NYSE",1999-11-29
+MTRN,"Materion Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+CRS,"Carpenter Technology Corporation",EQUITY,USD,-18000,"NYSE",1973-02-21
+UMI.BR,"Umicore SA",EQUITY,EUR,3600,"Brussels",2000-01-04
+MCHP,"Microchip Technology Incorporated",EQUITY,USD,-18000,"NasdaqGS",1993-03-19
+HXL,"Hexcel Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+PKE,"Park Aerospace Corp.",EQUITY,USD,-18000,"NYSE",1980-03-17
+ADI,"Analog Devices, Inc.",EQUITY,USD,-18000,"NasdaqGS",1980-03-17
+STM,"STMicroelectronics N.V.",EQUITY,USD,-18000,"NYSE",1994-12-08
+NEU,"NewMarket Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+IFX.DE,"Infineon Technologies AG",EQUITY,EUR,3600,"XETRA",2000-03-13
+TXN,"Texas Instruments Incorporated",EQUITY,USD,-18000,"NasdaqGS",1972-06-01
+GHH.L,"Gooch & Housego PLC",EQUITY,GBp,0,"LSE",2026-07-17
+LITE,"Lumentum Holdings Inc.",EQUITY,USD,-18000,"NasdaqGS",2015-07-23
+CACI,"CACI International Inc",EQUITY,USD,-18000,"NYSE",1980-03-17
+6723.T,"Renesas Electronics Corporation",EQUITY,JPY,32400,"Tokyo",2003-07-24
+MRCY,"Mercury Systems, Inc.",EQUITY,USD,-18000,"NasdaqGS",1998-01-30
+COHR,"Coherent Corp.",EQUITY,USD,-18000,"NYSE",1987-10-02
+TDY,"Teledyne Technologies Incorporated",EQUITY,USD,-18000,"NYSE",1999-11-23
+HEI,"HEICO Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+AVIO.MI,"Avio S.p.A.",EQUITY,EUR,3600,"Milan",2015-07-31
+GILT,"Gilat Satellite Networks Ltd.",EQUITY,USD,-18000,"NasdaqGS",1993-03-26
+6965.T,"Hamamatsu Photonics K.K.",EQUITY,JPY,32400,"Tokyo",2001-01-01
+CMTL,"Comtech Telecommunications Corp.",EQUITY,USD,-18000,"NasdaqGS",1980-03-17
+OHB.DE,"OHB SE",EQUITY,EUR,3600,"XETRA",2001-03-13
+HO.PA,"Thales S.A.",EQUITY,EUR,3600,"Paris",2000-01-03
+ETL.PA,"Eutelsat Communications S.A.",EQUITY,EUR,3600,"Paris",2005-12-02
+AIR.PA,"Airbus SE",EQUITY,EUR,3600,"Paris",2001-09-03
+186A.T,"Astroscale Holdings Inc.",EQUITY,JPY,32400,"Tokyo",2024-06-05
+ARKX,"ARK Space & Defense Innovation ETF",ETF,USD,-18000,"Cboe US",2021-03-30
+AAC.ST,"AAC Clyde Space AB (publ)",EQUITY,SEK,3600,"Stockholm",2016-12-21
+SESG.PA,"SES S.A.",EQUITY,EUR,3600,"Paris",2004-05-05
+UFO,"Procure Space ETF",ETF,USD,-18000,"NasdaqGM",2019-04-11
+AME,"AMETEK, Inc.",EQUITY,USD,-18000,"NYSE",1984-07-19
+PH,"Parker-Hannifin Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+5803.T,"Fujikura Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+CHKP,"Check Point Software Technologies Ltd.",EQUITY,USD,-18000,"NasdaqGS",1996-06-28
+SAIL,"SailPoint, Inc.",EQUITY,USD,-18000,"NasdaqGS",2025-02-13
+RBRK,"Rubrik, Inc.",EQUITY,USD,-18000,"NYSE",2024-04-25
+RPD,"Rapid7, Inc.",EQUITY,USD,-18000,"NasdaqGM",2015-07-17
+QLYS,"Qualys, Inc.",EQUITY,USD,-18000,"NasdaqGS",2012-09-28
+TENB,"Tenable Holdings, Inc.",EQUITY,USD,-18000,"NasdaqGS",2018-07-26
+VRNS,"Varonis Systems, Inc.",EQUITY,USD,-18000,"NasdaqGS",2014-02-28
+BA,"The Boeing Company",EQUITY,USD,-18000,"NYSE",1962-01-02
+NTSK,"Netskope, Inc.",EQUITY,USD,-18000,"NasdaqGS",2025-09-18
+AKAM,"Akamai Technologies, Inc.",EQUITY,USD,-18000,"NasdaqGS",1999-10-29
+CLBT,"Cellebrite DI Ltd.",EQUITY,USD,-18000,"NasdaqGS",2020-11-06
+BAH,"Booz Allen Hamilton Holding Corporation",EQUITY,USD,-18000,"NYSE",2010-11-18
+GEN,"Gen Digital Inc.",EQUITY,USD,-18000,"NasdaqGS",1989-06-23
+CVLT,"Commvault Systems, Inc.",EQUITY,USD,-18000,"NasdaqGS",2006-09-22
+FFIV,"F5, Inc.",EQUITY,USD,-18000,"NasdaqGS",1999-06-04
+LDOS,"Leidos Holdings, Inc.",EQUITY,USD,-18000,"NYSE",2006-10-17
+BUG,"Global X Cybersecurity ETF",ETF,USD,-18000,"NasdaqGM",2019-11-01
+FWONK,"Formula One Group",EQUITY,USD,-18000,"NasdaqGS",2014-07-08
+YSN.DE,"secunet Security Networks Aktiengesellschaft",EQUITY,EUR,3600,"XETRA",1999-11-12
+053800.KQ,"AhnLab, Inc.",EQUITY,KRW,32400,"KOSDAQ",2001-09-14
+4704.T,"Trend Micro Incorporated",EQUITY,JPY,32400,"Tokyo",2000-08-17
+RACE,"Ferrari N.V.",EQUITY,USD,-18000,"NYSE",2015-10-21
+PIRC.MI,"Pirelli & C. S.p.A.",EQUITY,EUR,3600,"Milan",2017-10-04
+MBG.DE,"Mercedes-Benz Group AG",EQUITY,EUR,3600,"XETRA",1996-10-30
+BRE.MI,"Brembo N.V.",EQUITY,EUR,3600,"Milan",1995-08-02
+RNO.PA,"Renault SA",EQUITY,EUR,3600,"Paris",2000-01-03
+BMW.DE,"Bayerische Motoren Werke Aktiengesellschaft",EQUITY,EUR,3600,"XETRA",1996-11-08
+F,"Ford Motor Company",EQUITY,USD,-18000,"NYSE",1972-06-01
+7267.T,"Honda Motor Co., Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+AML.L,"Aston Martin Lagonda Global Holdings plc",EQUITY,GBp,0,"LSE",2018-10-03
+GM,"General Motors Company",EQUITY,USD,-18000,"NasdaqGS",2010-11-18
+VOW3.DE,"Volkswagen AG",EQUITY,EUR,3600,"XETRA",1998-07-22
+PAG,"Penske Automotive Group, Inc.",EQUITY,USD,-18000,"NYSE",1996-10-23
+7272.T,"Yamaha Motor Co., Ltd.",EQUITY,JPY,32400,"Tokyo",2001-01-01
+TM,"Toyota Motor Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+MC.PA,"LVMH Moët Hennessy - Louis Vuitton, Société Européenne",EQUITY,EUR,3600,"Paris",2000-01-03
+GT,"The Goodyear Tire & Rubber Company",EQUITY,USD,-18000,"NasdaqGS",1962-01-02
+AS,"Amer Sports, Inc.",EQUITY,USD,-18000,"NYSE",2024-02-01
+HLLY,"Holley Inc.",EQUITY,USD,-18000,"NYSE",2020-11-27
+ONON,"On Holding AG",EQUITY,USD,-18000,"NYSE",2021-09-15
+PIA.MI,"Piaggio & C. SpA",EQUITY,EUR,3600,"Milan",2006-07-11
+7936.T,"ASICS Corporation",EQUITY,JPY,32400,"Tokyo",2001-01-01
+5108.T,"Bridgestone Corporation",EQUITY,JPY,32400,"Tokyo",2000-01-04
+ML.PA,"Compagnie Générale des Établissements Michelin Société en commandite par actions",EQUITY,EUR,3600,"Paris",2000-01-03
+ADS.DE,"adidas AG",EQUITY,EUR,3600,"XETRA",1998-06-24
+LTH,"Life Time Group Holdings, Inc.",EQUITY,USD,-18000,"NYSE",2021-10-07
+SRAD,"Sportradar Group AG",EQUITY,USD,-18000,"NasdaqGS",2021-09-14
+7906.T,"YONEX Co., Ltd.",EQUITY,JPY,32400,"Tokyo",2001-01-04
+GENI,"Genius Sports Limited",EQUITY,USD,-18000,"NYSE",2020-10-05
+081660.KS,"Misto Holdings Corp.",EQUITY,KRW,32400,"KSE",2010-09-28
+5110.T,"Sumitomo Rubber Industries, Ltd.",EQUITY,JPY,32400,"Tokyo",2001-01-01
+2020.HK,"ANTA Sports Products Limited",EQUITY,HKD,28800,"HKSE",2007-07-10
+ESCA,"Escalade, Incorporated",EQUITY,USD,-18000,"NasdaqGM",1980-03-17
+LULU,"lululemon athletica inc.",EQUITY,USD,-18000,"NasdaqGS",2007-07-27
+FRAS.L,"Frasers Group Plc",EQUITY,GBp,0,"LSE",2002-07-31
+UAA,"Under Armour, Inc.",EQUITY,USD,-18000,"NYSE",2005-11-18
+DKS,"DICK'S Sporting Goods, Inc.",EQUITY,USD,-18000,"NYSE",2002-10-16
+SBGI,"Sinclair, Inc.",EQUITY,USD,-18000,"NasdaqGS",1995-06-07
+9983.T,"Fast Retailing Co., Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+PUM.DE,"PUMA SE",EQUITY,EUR,3600,"XETRA",1996-10-30
+CAT,"Caterpillar Inc.",EQUITY,USD,-18000,"NYSE",1962-01-02
+STLD,"Steel Dynamics, Inc.",EQUITY,USD,-18000,"NasdaqGS",1996-11-22
+CMC,"Commercial Metals Company",EQUITY,USD,-18000,"NYSE",1980-03-17
+DE,"Deere & Company",EQUITY,USD,-18000,"NYSE",1972-06-01
+NUE,"Nucor Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+CMI,"Cummins Inc.",EQUITY,USD,-18000,"NYSE",1973-02-21
+CLF,"Cleveland-Cliffs Inc.",EQUITY,USD,-18000,"NYSE",1973-02-21
+EMR,"Emerson Electric Co.",EQUITY,USD,-18000,"NYSE",1972-06-01
+MT,"ArcelorMittal S.A.",EQUITY,USD,-18000,"NYSE",1997-08-07
+5401.T,"Nippon Steel Corporation",EQUITY,JPY,32400,"Tokyo",2000-01-04
+TEX,"Terex Corporation",EQUITY,USD,-18000,"NYSE",1980-03-19
+SSAB-B.ST,"SSAB AB (publ)",EQUITY,SEK,3600,"Stockholm",2000-01-03
+6301.T,"Komatsu Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+MTW,"The Manitowoc Company, Inc.",EQUITY,USD,-18000,"NYSE",1990-03-26
+KCR.HE,"Konecranes Plc",EQUITY,EUR,7200,"Helsinki",2000-01-03
+VOE.VI,"Voestalpine AG",EQUITY,EUR,3600,"Vienna",2000-01-03
+STRL,"Sterling Infrastructure, Inc.",EQUITY,USD,-18000,"NasdaqGS",1991-07-12
+PRIM,"Primoris Services Corporation",EQUITY,USD,-18000,"NYSE",2008-08-06
+METSO.HE,"Metso Oyj",EQUITY,EUR,7200,"Helsinki",2006-10-10
+6305.T,"Hitachi Construction Machinery Co., Ltd.",EQUITY,JPY,32400,"Tokyo",2001-01-01
+FLR,"Fluor Corporation",EQUITY,USD,-18000,"NYSE",2000-12-01
+SAND.ST,"Sandvik AB (publ)",EQUITY,SEK,3600,"Stockholm",2000-01-03
+WEIR.L,"Weir PLC",EQUITY,GBp,0,"LSE",1988-07-01
+ANDR.VI,"Andritz AG",EQUITY,EUR,3600,"Vienna",2001-06-25
+MTZ,"MasTec, Inc.",EQUITY,USD,-18000,"NYSE",1973-02-21
+CRH,"CRH plc",EQUITY,USD,-18000,"NYSE",1989-07-13
+LIN,"Linde plc",EQUITY,USD,-18000,"NasdaqGS",1992-06-17
+APD,"Air Products and Chemicals, Inc.",EQUITY,USD,-18000,"NYSE",1980-03-17
+MLM,"Martin Marietta Materials, Inc.",EQUITY,USD,-18000,"NYSE",1994-02-17
+AI.PA,"L'Air Liquide S.A.",EQUITY,EUR,3600,"Paris",2000-01-03
+HEI.DE,"Heidelberg Materials AG",EQUITY,EUR,3600,"XETRA",1998-07-27
+VMC,"Vulcan Materials Company",EQUITY,USD,-18000,"NYSE",1973-02-21
+329180.KS,"HD Hyundai Heavy Industries Co., Ltd.",EQUITY,KRW,32400,"KSE",2021-09-17
+BSX,"Boston Scientific Corporation",EQUITY,USD,-18000,"NYSE",1992-05-19
+URI,"United Rentals, Inc.",EQUITY,USD,-18000,"NYSE",1997-12-18
+PAVE,"Global X U.S. Infrastructure Development ETF",ETF,USD,-18000,"Cboe US",2017-03-08
+7013.T,"IHI Corporation",EQUITY,JPY,32400,"Tokyo",2000-01-04
+SYK,"Stryker Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+7011.T,"Mitsubishi Heavy Industries, Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+SIE.DE,"Siemens Aktiengesellschaft",EQUITY,EUR,3600,"XETRA",1996-11-08
+PRCT,"PROCEPT BioRobotics Corporation",EQUITY,USD,-18000,"NasdaqGM",2021-09-15
+TMDX,"TransMedics Group, Inc.",EQUITY,USD,-18000,"NasdaqGM",2019-05-02
+PEN,"Penumbra, Inc.",EQUITY,USD,-18000,"NYSE",2015-09-18
+EW,"Edwards Lifesciences Corporation",EQUITY,USD,-18000,"NYSE",2000-03-27
+IRTC,"iRhythm Holdings, Inc.",EQUITY,USD,-18000,"NasdaqGS",2016-10-20
+MDT,"Medtronic plc",EQUITY,USD,-18000,"NYSE",1973-05-02
+ZBH,"Zimmer Biomet Holdings, Inc.",EQUITY,USD,-18000,"NYSE",2001-07-25
+ABT,"Abbott Laboratories",EQUITY,USD,-18000,"NYSE",1980-03-17
+DEMANT.CO,"Demant A/S",EQUITY,DKK,3600,"Copenhagen",2000-05-08
+207940.KS,"Samsung Biologics Co.,Ltd.",EQUITY,KRW,32400,"KSE",2016-11-11
+SHL.DE,"Siemens Healthineers AG",EQUITY,EUR,3600,"XETRA",2018-04-12
+GN.CO,"GN Store Nord A/S",EQUITY,DKK,3600,"Copenhagen",2000-10-04
+SOON.SW,"Sonova Holding AG",EQUITY,CHF,3600,"Swiss",2001-09-24
+LONN.SW,"Lonza Group AG",EQUITY,CHF,3600,"Swiss",1999-11-01
+AMP.MI,"Amplifon S.p.A.",EQUITY,EUR,3600,"Milan",2001-10-01
+6869.T,"Sysmex Corporation",EQUITY,JPY,32400,"Tokyo",2001-01-01
+BKD,"Brookdale Senior Living Inc.",EQUITY,USD,-18000,"NYSE",2005-11-22
+ALC,"Alcon Inc.",EQUITY,USD,-18000,"NYSE",2019-04-09
+RMD,"ResMed Inc.",EQUITY,USD,-18000,"NYSE",1995-06-02
+ENSG,"The Ensign Group, Inc.",EQUITY,USD,-18000,"NasdaqGS",2007-11-09
+WELL,"Welltower Inc.",EQUITY,USD,-18000,"NYSE",1980-03-19
+VTR,"Ventas, Inc.",EQUITY,USD,-18000,"NYSE",1997-05-05
+SFZN.SW,"Siegfried Holding AG",EQUITY,CHF,3600,"Swiss",1995-04-03
+BANB.SW,"Bachem Holding AG",EQUITY,CHF,3600,"Swiss",1998-07-17
+CSG.AS,"CSG N.V.",EQUITY,EUR,3600,"Amsterdam",2026-01-23
+SAAB-B.ST,"Saab AB (publ)",EQUITY,SEK,3600,"Stockholm",2000-01-03
+IHI,"iShares U.S. Medical Devices ETF",ETF,USD,-18000,"NYSEArca",2006-05-05
+KOG.OL,"Kongsberg Gruppen ASA",EQUITY,NOK,3600,"Oslo",2000-01-03
+LDO.MI,"Leonardo S.p.a.",EQUITY,EUR,3600,"Milan",2005-07-18
+RHM.DE,"Rheinmetall AG",EQUITY,EUR,3600,"XETRA",1998-08-05
+R3NK.DE,"RENK Group AG",EQUITY,EUR,3600,"XETRA",2024-02-07
+HAG.DE,"Hensoldt AG",EQUITY,EUR,3600,"XETRA",2020-09-25
+THEON.AS,"Theon International Plc",EQUITY,EUR,3600,"Amsterdam",2024-02-07
+EXA.PA,"Exail Technologies",EQUITY,EUR,3600,"Paris",2000-01-03
+BA.L,"BAE Systems plc",EQUITY,GBp,0,"LSE",1988-07-01
+CHG.L,"Chemring Group PLC",EQUITY,GBp,0,"LSE",1988-07-01
+QQ.L,"QinetiQ Group plc",EQUITY,GBp,0,"LSE",2006-02-10
+012450.KS,"Hanwha Aerospace Co., Ltd.",EQUITY,KRW,32400,"KSE",2000-01-04
+DRO.AX,"DroneShield Limited",EQUITY,AUD,39600,"ASX",2016-06-22
+103140.KS,"Poongsan Corporation",EQUITY,KRW,32400,"KSE",2008-07-30
+DCO,"Ducommun Incorporated",EQUITY,USD,-18000,"NYSE",1973-05-03
+RCAT,"Red Cat Holdings, Inc.",EQUITY,USD,-18000,"NasdaqCM",2002-01-16
+LOAR,"Loar Holdings Inc.",EQUITY,USD,-18000,"NYSE",2024-04-25
+064350.KS,"Hyundai Rotem Company",EQUITY,KRW,32400,"KSE",2013-10-30
+079550.KS,"LIG Defense&Aerospace Co., Ltd.",EQUITY,KRW,32400,"KSE",2015-10-02
+CW,"Curtiss-Wright Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+EUAD,"Select STOXX Europe Aerospace & Defense ETF",ETF,USD,-18000,"Cboe US",2024-10-22
+VITL,"Vital Farms, Inc.",EQUITY,USD,-18000,"NasdaqGM",2020-07-31
+TDG,"TransDigm Group Incorporated",EQUITY,USD,-18000,"NYSE",2006-03-15
+SHLD,"Global X Defense Tech ETF",ETF,USD,-18000,"NYSEArca",2023-09-14
+AVO,"Mission Produce, Inc.",EQUITY,USD,-18000,"NasdaqGS",2020-10-02
+DOLE,"Dole plc",EQUITY,USD,-18000,"NYSE",2021-07-30
+CALM,"Cal-Maine Foods, Inc.",EQUITY,USD,-18000,"NasdaqGS",1996-12-12
+SFM,"Sprouts Farmers Market, Inc.",EQUITY,USD,-18000,"NasdaqGS",2013-08-01
+DSFIR.AS,"DSM-Firmenich AG",EQUITY,EUR,3600,"Amsterdam",2023-04-18
+SMPL,"The Simply Good Foods Company",EQUITY,USD,-18000,"NasdaqCM",2017-07-10
+BRBR,"BellRing Brands, Inc.",EQUITY,USD,-18000,"NYSE",2019-10-18
+NGVC,"Natural Grocers by Vitamin Cottage, Inc.",EQUITY,USD,-18000,"NYSE",2012-07-25
+GL9.IR,"Glanbia plc",EQUITY,EUR,0,"Irish",2000-01-04
+KRZ.IR,"Kerry Group plc",EQUITY,EUR,0,"Irish",2000-01-04
+NSIS-B.CO,"Novozymes A/S",EQUITY,DKK,3600,"Copenhagen",2000-11-20
+POST,"Post Holdings, Inc.",EQUITY,USD,-18000,"NYSE",2012-01-27
+PRY.MI,"Prysmian S.p.A.",EQUITY,EUR,3600,"Milan",2007-05-03
+ATM.AX,"PT Antam (Persero) Tbk",EQUITY,AUD,39600,"ASX",1999-08-09
+HRL,"Hormel Foods Corporation",EQUITY,USD,-18000,"NYSE",1980-03-17
+2267.T,"Yakult Honsha Co.,Ltd.",EQUITY,JPY,32400,"Tokyo",2001-01-01
+BCPC,"Balchem Corporation",EQUITY,USD,-18000,"NasdaqGS",1986-06-03
+BN.PA,"Danone S.A.",EQUITY,EUR,3600,"Paris",1989-01-16
+ENR.DE,"Siemens Energy AG",EQUITY,EUR,3600,"XETRA",2020-09-29
+267260.KS,"HD Hyundai Electric Co., Ltd.",EQUITY,KRW,32400,"KSE",2017-05-10
+298040.KS,"Hyosung Heavy Industries Corporation",EQUITY,KRW,32400,"KSE",2018-07-13
+NEX.PA,"Nexans S.A.",EQUITY,EUR,3600,"Paris",2001-06-13
+NKT.CO,"NKT A/S",EQUITY,DKK,3600,"Copenhagen",2001-04-27
+006260.KS,"LS Corp.",EQUITY,KRW,32400,"KSE",2000-01-04
+010120.KS,"LS ELECTRIC Co., Ltd.",EQUITY,KRW,32400,"KSE",2000-01-04
+5802.T,"Sumitomo Electric Industries, Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+FSLR,"First Solar, Inc.",EQUITY,USD,-18000,"NasdaqGS",2006-11-17
+NXT,"Nextpower Inc.",EQUITY,USD,-18000,"NasdaqGS",2023-02-09
+ENPH,"Enphase Energy, Inc.",EQUITY,USD,-18000,"NasdaqGM",2012-03-30
+XYL,"Xylem Inc.",EQUITY,USD,-18000,"NYSE",2011-10-13
+6501.T,"Hitachi, Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+VWS.CO,"Vestas Wind Systems A/S",EQUITY,DKK,3600,"Copenhagen",2000-05-10
+SU.PA,"Schneider Electric S.E.",EQUITY,EUR,3600,"Paris",2000-01-03
+VIE.PA,"Veolia Environnement SA",EQUITY,EUR,3600,"Paris",2000-07-20
+6370.T,"Kurita Water Industries Ltd.",EQUITY,JPY,32400,"Tokyo",2001-01-01
+BFSA.DE,"Befesa S.A.",EQUITY,EUR,3600,"XETRA",2017-12-29
+BTU,"Peabody Energy Corporation",EQUITY,USD,-18000,"NYSE",2017-04-03
+WHC.AX,"Whitehaven Coal Limited",EQUITY,AUD,39600,"ASX",2007-06-01
+BMI,"Badger Meter, Inc.",EQUITY,USD,-18000,"NYSE",1973-02-21
+ROCK-B.CO,"Rockwool A/S",EQUITY,DKK,3600,"Copenhagen",2000-01-03
+KRX.IR,"Kingspan Group plc",EQUITY,EUR,0,"Irish",2000-01-04
+6367.T,"Daikin Industries,Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+KAP.L,"National Atomic Company Kazatomprom JSC",EQUITY,USD,0,"LSE",2026-07-17
+NXE,"NexGen Energy Ltd.",EQUITY,USD,-18000,"NYSE",2013-08-14
+U-U.TO,"Sprott Physical Uranium Trust",EQUITY,USD,-18000,"Toronto",2021-07-26
+PDN.AX,"Paladin Energy Ltd",EQUITY,AUD,39600,"ASX",1994-03-31
+QCLN,"First Trust NASDAQ Clean Edge Green Energy Index Fund",ETF,USD,-18000,"NasdaqGM",2007-02-14
+GRID,"First Trust NASDAQ Clean Edge Smart Grid Infrastructure Index Fund",ETF,USD,-18000,"NasdaqGM",2009-11-17
+BOE.AX,"Boss Energy Limited",EQUITY,AUD,39600,"ASX",2007-07-25
+DNN,"Denison Mines Corp.",EQUITY,USD,-18000,"NYSE American",2005-02-09
+YCA.L,"Yellow Cake plc",EQUITY,GBp,0,"LSE",2018-07-05
+IMSR,"Terrestrial Energy Inc.",EQUITY,USD,-18000,"NasdaqGS",2024-10-10
+FRMI,"Fermi Inc.",EQUITY,USD,-18000,"NasdaqGS",2025-10-01
+NNE,"NANO Nuclear Energy Inc.",EQUITY,USD,-18000,"NasdaqCM",2024-05-08
+XE,"X-Energy, Inc.",EQUITY,USD,-18000,"NasdaqGS",2026-04-24
+034020.KS,"Doosan Enerbility Co., Ltd.",EQUITY,KRW,32400,"KSE",2000-11-01
+5631.T,"The Japan Steel Works, Ltd.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+RR.L,"Rolls-Royce Holdings plc",EQUITY,GBp,0,"LSE",1988-07-01
+UUUU,"Energy Fuels Inc.",EQUITY,USD,-18000,"NYSE American",2007-03-19
+UEC,"Uranium Energy Corp.",EQUITY,USD,-18000,"NYSE American",2007-04-05
+URNM,"Sprott Uranium Miners ETF",ETF,USD,-18000,"NYSEArca",2019-12-04
+MIR,"Mirion Technologies, Inc.",EQUITY,USD,-18000,"NYSE",2020-08-20
+OSIS,"OSI Systems, Inc.",EQUITY,USD,-18000,"NasdaqGS",1997-10-02
+TLN,"Talen Energy Corporation",EQUITY,USD,-18000,"NasdaqGS",2023-06-02
+9503.T,"The Kansai Electric Power Company, Incorporated",EQUITY,JPY,32400,"Tokyo",2000-01-04
+CEZ.PR,"CEZ, a. s.",EQUITY,CZK,3600,"Prague",2000-01-05
+300502.SZ,"Eoptolink Technology Inc., Ltd.",EQUITY,CNY,28800,"Shenzhen",2016-03-03
+FN,"Fabrinet",EQUITY,USD,-18000,"NYSE",2010-06-25
+300308.SZ,"Zhongji Innolight Co., Ltd.",EQUITY,CNY,28800,"Shenzhen",2012-04-10
+095340.KQ,"ISC Co., Ltd.",EQUITY,KRW,32400,"KOSDAQ",2007-10-01
+042700.KS,"HANMI Semiconductor Co., Ltd.",EQUITY,KRW,32400,"KSE",2005-07-25
+005930.KS,"Samsung Electronics Co., Ltd.",EQUITY,KRW,32400,"KSE",2000-01-04
+089030.KQ,"Techwing, Inc.",EQUITY,KRW,32400,"KOSDAQ",2011-11-10
+000660.KS,"SK hynix Inc.",EQUITY,KRW,32400,"KSE",2000-01-04
+058470.KQ,"LEENO Industrial Inc.",EQUITY,KRW,32400,"KOSDAQ",2001-12-19
+3711.TW,"ASE Technology Holding Co., Ltd.",EQUITY,TWD,28800,"Taiwan",2000-01-04
+BESI.AS,"BE Semiconductor Industries N.V.",EQUITY,EUR,3600,"Amsterdam",1998-07-20
+2802.T,"Ajinomoto Co., Inc.",EQUITY,JPY,32400,"Tokyo",2000-01-04
+3037.TW,"Unimicron Technology Corp.",EQUITY,TWD,28800,"Taiwan",2000-01-04
+6315.T,"TOWA Corporation",EQUITY,JPY,32400,"Tokyo",2001-01-04
+6146.T,"Disco Corporation",EQUITY,JPY,32400,"Tokyo",2001-01-01
+4062.T,"Ibiden Co.,Ltd.",EQUITY,JPY,32400,"Tokyo",2001-01-01
+6515.TW,"WinWay Technology Co., Ltd.",EQUITY,TWD,28800,"Taiwan",2019-11-19
+4004.T,"Resonac Holdings Corporation",EQUITY,JPY,32400,"Tokyo",2000-01-04
+6223.TWO,"MPI Corporation",EQUITY,TWD,28800,"Taipei Exchange",2007-12-31
+2368.TW,"Gold Circuit Electronics Ltd.",EQUITY,TWD,28800,"Taiwan",2000-01-04
+6857.T,"Advantest Corporation",EQUITY,JPY,32400,"Tokyo",2000-01-04
+2383.TW,"Elite Material Co., Ltd.",EQUITY,TWD,28800,"Taiwan",2000-01-04
+ATS.VI,"AT & S Austria Technologie & Systemtechnik Aktiengesellschaft",EQUITY,EUR,3600,"Vienna",2007-11-02
+2449.TW,"King Yuan Electronics Co., Ltd.",EQUITY,TWD,28800,"Taiwan",2001-05-10
+TTMI,"TTM Technologies, Inc.",EQUITY,USD,-18000,"NasdaqGS",2000-09-25
+ALAB,"Astera Labs, Inc.",EQUITY,USD,-18000,"NasdaqGS",2024-03-20
+007660.KS,"ISU Petasys Co., Ltd.",EQUITY,KRW,32400,"KSE",2000-08-23
+3533.TW,"Lotes Co., Ltd.",EQUITY,TWD,28800,"Taiwan",2007-12-10
+APH,"Amphenol Corporation",EQUITY,USD,-18000,"NYSE",1991-11-08
+6669.TW,"Wiwynn Corporation",EQUITY,TWD,28800,"Taiwan",2017-11-13
+3665.TW,"BizLink Holding Inc.",EQUITY,TWD,28800,"Taiwan",2011-04-21
+CRDO,"Credo Technology Group Holding Ltd",EQUITY,USD,-18000,"NasdaqGS",2022-01-27
+285A.T,"Kioxia Holdings Corporation",EQUITY,JPY,32400,"Tokyo",2024-12-18
+2330.TW,"Taiwan Semiconductor Manufacturing Company Limited",EQUITY,TWD,28800,"Taiwan",2000-01-04
+2301.TW,"Lite-On Technology Corporation",EQUITY,TWD,28800,"Taiwan",2000-01-04
+3017.TW,"Asia Vital Components Co., Ltd.",EQUITY,TWD,28800,"Taiwan",2002-09-30
+2382.TW,"Quanta Computer Inc.",EQUITY,TWD,28800,"Taiwan",2000-01-04
+3231.TW,"Wistron Corporation",EQUITY,TWD,28800,"Taiwan",2003-08-19
+2317.TW,"Hon Hai Precision Industry Co., Ltd.",EQUITY,TWD,28800,"Taiwan",1993-01-05
+2308.TW,"Delta Electronics, Inc.",EQUITY,TWD,28800,"Taiwan",2000-01-04
+CLS,"Celestica Inc.",EQUITY,USD,-18000,"NYSE",1998-06-30
+8299.TWO,"Phison Electronics Corp.",EQUITY,TWD,28800,"Taipei Exchange",2007-12-31
+VICR,"Vicor Corporation",EQUITY,USD,-18000,"NasdaqGS",1990-04-03
+AAOI,"Applied Optoelectronics, Inc.",EQUITY,USD,-18000,"NasdaqGM",2013-09-26
+2454.TW,"MediaTek Inc.",EQUITY,TWD,28800,"Taiwan",2001-07-23
+TER,"Teradyne, Inc.",EQUITY,USD,-18000,"NasdaqGS",1973-02-21
+AMKR,"Amkor Technology, Inc.",EQUITY,USD,-18000,"NasdaqGS",1998-05-01
+MPWR,"Monolithic Power Systems, Inc.",EQUITY,USD,-18000,"NasdaqGS",2004-11-19
+ONTO,"Onto Innovation Inc.",EQUITY,USD,-18000,"NYSE",2019-10-28
+WOLF,"Wolfspeed, Inc.",EQUITY,USD,-18000,"NYSE",2025-09-29
+CIEN,"Ciena Corporation",EQUITY,USD,-18000,"NYSE",1997-02-07
+GBPUSD=X,"GBP/USD",CURRENCY,USD,0,"CCY",2003-12-01
+EURUSD=X,"EUR/USD",CURRENCY,USD,0,"CCY",2003-12-01
+CAMT,"Camtek Ltd.",EQUITY,USD,-18000,"NasdaqGM",2000-07-28
+GLW,"Corning Incorporated",EQUITY,USD,-18000,"NYSE",1981-12-31
+8035.T,"Tokyo Electron Limited",EQUITY,JPY,32400,"Tokyo",2000-01-04
+JPY=X,"USD/JPY",CURRENCY,JPY,0,"CCY",1996-10-30
+TWD=X,"USD/TWD",CURRENCY,TWD,0,"CCY",2004-03-24
+KRW=X,"USD/KRW",CURRENCY,KRW,0,"CCY",2003-12-01
+CAD=X,"USD/CAD",CURRENCY,CAD,0,"CCY",2003-09-16
+DKK=X,"USD/DKK",CURRENCY,DKK,0,"CCY",2003-12-01
+AUDUSD=X,"AUD/USD",CURRENCY,USD,0,"CCY",2006-05-15
+SEK=X,"USD/SEK",CURRENCY,SEK,0,"CCY",2001-07-15
+CHF=X,"USD/CHF",CURRENCY,CHF,0,"CCY",2003-09-16
+NOK=X,"USD/NOK",CURRENCY,NOK,0,"CCY",2001-07-15
+HKD=X,"USD/HKD",CURRENCY,HKD,0,"CCY",2001-07-15
+CNY=X,"USD/CNY",CURRENCY,CNY,0,"CCY",2001-06-24
+CZK=X,"USD/CZK",CURRENCY,CZK,0,"CCY",2003-12-01

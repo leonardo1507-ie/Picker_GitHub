@@ -1,0 +1,500 @@
+ticker,asset_class,sector,description
+SPY,etf,broad market,S&P 500 large cap US equity market benchmark
+QQQ,etf,broad market,Nasdaq 100 large cap growth technology heavy index
+IWM,etf,broad market,Russell 2000 small cap US equities
+RSP,etf,broad market,S&P 500 equal weight US equities
+BIL,cash,cash,1-3 month US Treasury bills cash equivalent
+SHV,cash,cash,0-1 year short term US Treasury bonds cash equivalent
+IEF,etf,rates,7-10 year US Treasury bonds intermediate duration interest rates
+TLT,etf,rates,20+ year long duration US Treasury bonds interest rates
+GLD,etf,commodities,gold bullion precious metal inflation hedge safe haven
+SH,inverse_etf,hedge,inverse short S&P 500 market hedge
+PSQ,inverse_etf,hedge,inverse short Nasdaq 100 technology hedge
+SOXS,inverse_etf,hedge,3x leveraged inverse semiconductor bear chips hedge
+SQQQ,inverse_etf,hedge,3x leveraged inverse Nasdaq 100 technology bear hedge
+XLK,etf,technology,technology sector software hardware semiconductors
+XLF,etf,financials,financial sector banks insurers brokers
+XLE,etf,energy,energy sector oil gas exploration production
+XLV,etf,health care,health care sector pharma biotech medical devices insurers
+XLP,etf,consumer staples,consumer staples food beverage household products discount retail
+XLY,etf,consumer discretionary,consumer discretionary retail autos restaurants travel
+XLI,etf,industrials,industrial sector aerospace machinery transport electrical equipment
+XLU,etf,utilities,utilities sector electricity power generation regulated utilities
+XLB,etf,materials,materials sector chemicals mining metals
+XLRE,etf,real estate,real estate REITs data centers towers
+XLC,etf,communication,communication services internet media telecom
+SMH,etf,technology,semiconductor ETF chips AI accelerators foundries equipment
+SOXX,etf,technology,semiconductor ETF chips AI hardware
+XBI,etf,health care,biotech equal weight small mid biotechnology drug development
+IBB,etf,health care,biotechnology large cap drug development
+ITA,etf,industrials,aerospace defense ETF military contractors rearmament
+ICLN,etf,utilities,clean energy solar wind renewables
+TAN,etf,utilities,solar energy panels inverters renewables
+LIT,etf,materials,lithium batteries electric vehicles energy storage
+URA,etf,energy,uranium miners nuclear fuel nuclear power
+NLR,etf,energy,uranium nuclear energy reactors utilities
+COPX,etf,materials,copper miners electrification metals
+BOTZ,etf,technology,robotics artificial intelligence automation
+CIBR,etf,technology,cybersecurity software network security
+HACK,etf,technology,cybersecurity software network security
+ARKK,etf,technology,disruptive innovation speculative growth genomics fintech
+JETS,etf,industrials,airlines travel aviation
+KRE,etf,financials,regional banks lending deposits interest rates
+XHB,etf,consumer discretionary,homebuilders housing building products
+PBJ,etf,consumer staples,food and beverage companies snacks drinks
+IYT,etf,industrials,transportation railroads trucking airlines logistics
+NVDA,stock,technology,Nvidia GPUs AI accelerators data center chips artificial intelligence compute
+AMD,stock,technology,AMD CPUs GPUs AI accelerators data center chips semiconductors
+AVGO,stock,technology,Broadcom custom AI chips networking semiconductors infrastructure software
+TSM,stock,technology,TSMC semiconductor foundry chip manufacturing AI chips Taiwan
+ASML,stock,technology,ASML lithography machines semiconductor equipment EUV
+MU,stock,technology,Micron memory chips DRAM high bandwidth memory AI
+INTC,stock,technology,Intel CPUs semiconductor manufacturing foundry PCs
+QCOM,stock,technology,Qualcomm smartphone chips wireless semiconductors
+AMAT,stock,technology,Applied Materials semiconductor equipment wafer fabrication
+LRCX,stock,technology,Lam Research semiconductor equipment etch deposition
+KLAC,stock,technology,KLA semiconductor process control inspection equipment
+MRVL,stock,technology,Marvell data center networking custom AI chips semiconductors
+ANET,stock,technology,Arista data center networking switches AI clusters cloud
+SMCI,stock,technology,Super Micro servers AI data center hardware
+MSFT,stock,technology,Microsoft cloud Azure software AI copilots enterprise hyperscaler
+GOOGL,stock,communication,Alphabet Google search advertising cloud AI hyperscaler YouTube
+META,stock,communication,Meta Facebook Instagram social media advertising AI
+AMZN,stock,consumer discretionary,Amazon ecommerce AWS cloud hyperscaler retail logistics
+ORCL,stock,technology,Oracle database cloud infrastructure AI data centers enterprise software
+AAPL,stock,technology,Apple iPhone consumer hardware services ecosystem
+PLTR,stock,technology,Palantir data analytics AI software government defense
+SNOW,stock,technology,Snowflake cloud data warehouse software analytics
+VRT,stock,industrials,Vertiv data center power cooling thermal management AI infrastructure
+ETN,stock,industrials,Eaton electrical equipment power management grid data centers electrification
+PWR,stock,industrials,Quanta Services electric grid construction transmission utilities contractor
+CEG,stock,utilities,Constellation Energy nuclear power generation electricity utility
+VST,stock,utilities,Vistra power generation electricity nuclear gas retail power
+NEE,stock,utilities,NextEra Energy utility renewables wind solar electricity
+GEV,stock,industrials,GE Vernova gas turbines grid equipment wind power generation electrification
+EQIX,stock,real estate,Equinix data center REIT colocation interconnection
+DLR,stock,real estate,Digital Realty data center REIT cloud AI
+FCX,stock,materials,Freeport-McMoRan copper gold mining electrification
+SCCO,stock,materials,Southern Copper copper mining electrification
+CCJ,stock,energy,Cameco uranium mining nuclear fuel
+BWXT,stock,industrials,BWX Technologies nuclear components naval reactors defense
+LEU,stock,energy,Centrus enriched uranium nuclear fuel HALEU
+SMR,stock,industrials,NuScale small modular nuclear reactors
+OKLO,stock,utilities,Oklo advanced nuclear fission microreactors power
+LLY,stock,health care,Eli Lilly pharma GLP-1 obesity diabetes tirzepatide Mounjaro Zepbound
+NVO,stock,health care,Novo Nordisk pharma GLP-1 obesity diabetes semaglutide Ozempic Wegovy
+VKTX,stock,health care,Viking Therapeutics biotech obesity GLP-1 drug candidate
+AMGN,stock,health care,Amgen biotech pharma obesity pipeline
+ABBV,stock,health care,AbbVie pharma immunology oncology
+PFE,stock,health care,Pfizer pharma vaccines
+MRK,stock,health care,Merck pharma oncology Keytruda vaccines
+JNJ,stock,health care,Johnson & Johnson pharma medical devices
+UNH,stock,health care,UnitedHealth health insurance managed care
+ISRG,stock,health care,Intuitive Surgical robotic surgery medical devices
+DXCM,stock,health care,Dexcom continuous glucose monitors diabetes devices
+PODD,stock,health care,Insulet insulin pumps diabetes devices
+MDLZ,stock,consumer staples,Mondelez snacks cookies chocolate Oreo packaged food
+HSY,stock,consumer staples,Hershey chocolate candy snacks confectionery
+GIS,stock,consumer staples,General Mills packaged food cereal snacks
+KHC,stock,consumer staples,Kraft Heinz packaged food processed snacks condiments
+CPB,stock,consumer staples,Campbell's soup snacks packaged food
+CAG,stock,consumer staples,Conagra frozen meals packaged food snacks
+PEP,stock,consumer staples,PepsiCo soda beverages Frito-Lay salty snacks chips
+KO,stock,consumer staples,Coca-Cola soda beverages zero sugar drinks
+KDP,stock,consumer staples,Keurig Dr Pepper beverages coffee soda zero sugar drinks
+MNST,stock,consumer staples,Monster energy drinks beverages zero sugar
+CELH,stock,consumer staples,Celsius fitness energy drinks zero sugar wellness beverages
+PG,stock,consumer staples,Procter & Gamble household products personal care
+WMT,stock,consumer staples,Walmart discount retail groceries value trade-down
+COST,stock,consumer staples,Costco warehouse club membership retail value
+BJ,stock,consumer staples,BJ's warehouse club discount groceries value
+DG,stock,consumer staples,Dollar General dollar store discount retail low income
+DLTR,stock,consumer staples,Dollar Tree dollar store discount retail
+TJX,stock,consumer discretionary,TJX off-price apparel retail TJ Maxx value
+ROST,stock,consumer discretionary,Ross Stores off-price apparel retail value
+TGT,stock,consumer discretionary,Target general merchandise discretionary retail
+M,stock,consumer discretionary,Macy's department stores apparel mall retail
+KSS,stock,consumer discretionary,Kohl's department stores apparel retail
+LMT,stock,industrials,Lockheed Martin defense prime fighter jets missiles military
+RTX,stock,industrials,RTX Raytheon defense missiles aerospace engines
+NOC,stock,industrials,Northrop Grumman defense bombers space military
+GD,stock,industrials,General Dynamics defense submarines armored vehicles
+LHX,stock,industrials,L3Harris defense electronics communications space
+HII,stock,industrials,Huntington Ingalls naval shipbuilding defense
+KTOS,stock,industrials,Kratos drones unmanned systems defense technology
+AVAV,stock,industrials,AeroVironment drones loitering munitions defense
+CRWD,stock,technology,CrowdStrike cybersecurity endpoint security cloud
+PANW,stock,technology,Palo Alto Networks cybersecurity firewalls platform
+ZS,stock,technology,Zscaler cybersecurity zero trust cloud security
+FTNT,stock,technology,Fortinet cybersecurity firewalls network security
+NET,stock,technology,Cloudflare network security content delivery edge cloud
+OKTA,stock,technology,Okta identity security access management
+S,stock,technology,SentinelOne cybersecurity endpoint AI security
+JPM,stock,financials,JPMorgan bank lending investment banking net interest income
+BAC,stock,financials,Bank of America bank deposits lending rates
+WFC,stock,financials,Wells Fargo bank lending mortgages
+C,stock,financials,Citigroup bank global lending
+SCHW,stock,financials,Charles Schwab brokerage cash sweep interest income
+PGR,stock,financials,Progressive auto insurance property casualty underwriting float
+CB,stock,financials,Chubb property casualty insurance underwriting float
+TRV,stock,financials,Travelers property casualty insurance float
+ACN,stock,technology,Accenture IT services consulting outsourcing
+INFY,stock,technology,Infosys offshore IT services outsourcing India
+WIT,stock,technology,Wipro offshore IT services outsourcing India
+CTSH,stock,technology,Cognizant IT services outsourcing offshore delivery
+EPAM,stock,technology,EPAM software engineering services outsourcing
+IBM,stock,technology,IBM IT services consulting hybrid cloud mainframes
+CRM,stock,technology,Salesforce CRM SaaS enterprise software
+ADBE,stock,technology,Adobe creative software SaaS
+NOW,stock,technology,ServiceNow workflow SaaS enterprise software AI agents
+INTU,stock,technology,Intuit tax accounting small business software
+WDAY,stock,technology,Workday HR finance SaaS enterprise software
+XOM,stock,energy,ExxonMobil integrated oil gas
+CVX,stock,energy,Chevron integrated oil gas
+COP,stock,energy,ConocoPhillips oil gas exploration production
+OXY,stock,energy,Occidental oil gas production Permian
+SLB,stock,energy,SLB oilfield services drilling
+DAL,stock,industrials,Delta airlines travel
+UAL,stock,industrials,United airlines travel
+BKNG,stock,consumer discretionary,Booking online travel hotels
+MAR,stock,consumer discretionary,Marriott hotels travel lodging
+RCL,stock,consumer discretionary,Royal Caribbean cruises travel leisure
+ABNB,stock,consumer discretionary,Airbnb short term rentals travel platform
+TSLA,stock,consumer discretionary,Tesla electric vehicles batteries autonomy robotics
+BRK-B,stock,financials,Berkshire Hathaway conglomerate insurance value
+V,stock,financials,Visa payments card network consumer spending
+MA,stock,financials,Mastercard payments card network consumer spending
+NFLX,stock,communication,Netflix streaming video entertainment
+DIS,stock,communication,Disney media parks streaming entertainment
+HD,stock,consumer discretionary,Home Depot home improvement housing retail
+NKE,stock,consumer discretionary,Nike sportswear apparel footwear brand
+SBUX,stock,consumer discretionary,Starbucks coffee restaurants
+MCD,stock,consumer discretionary,McDonald's fast food restaurants value meals
+CMG,stock,consumer discretionary,Chipotle fast casual restaurants
+UBER,stock,industrials,Uber ride hailing delivery mobility platform autonomy
+SHOP,stock,technology,Shopify ecommerce software merchants
+SPCX,stock,industrials,SpaceX rockets Falcon Starship Starlink satellite internet launch orbital data centers xAI
+RKLB,stock,industrials,Rocket Lab small launch Electron Neutron satellite buses space solar cells SolAero
+VOYG,stock,industrials,Voyager Technologies space station Starlab defense space hardware
+FLY,stock,industrials,Firefly Aerospace Alpha rocket Blue Ghost lunar lander launch
+YSS,stock,industrials,York Space Systems satellite buses constellation manufacturer defense space
+KRMN,stock,industrials,Karman missile and space subsystems energetics payload fairings
+PL,stock,industrials,Planet Labs earth observation satellites operator Suncatcher partner
+SPIR,stock,industrials,Spire Global small satellites data analytics
+BKSY,stock,industrials,BlackSky earth observation satellites geospatial intelligence
+RDW,stock,industrials,Redwire space infrastructure roll-out solar arrays structures drones
+SATL,stock,industrials,Satellogic earth observation small satellites
+LUNR,stock,industrials,Intuitive Machines lunar landers space infrastructure
+ASTS,stock,communication,AST SpaceMobile direct-to-cell satellite broadband constellation
+MDA.TO,stock,industrials,MDA Space satellite manufacturer robotics constellation prime Canada
+VSAT,stock,communication,Viasat geostationary satellite operator broadband ground terminals
+IRDM,stock,communication,Iridium low earth orbit satellite communications operator
+GSAT,stock,communication,Globalstar satellite communications operator
+AXTI,stock,technology,AXT germanium gallium arsenide indium phosphide substrates wafers lasers solar cells
+MP,stock,materials,MP Materials rare earth mining magnets NdPr
+VNP.TO,stock,materials,5N Plus specialty semiconductors germanium substrates AZUR space solar cells
+TECK,stock,materials,Teck Resources copper zinc germanium mining
+ATI,stock,materials,ATI specialty alloys titanium nickel superalloys aerospace
+MTRN,stock,materials,Materion beryllium advanced materials optics precision alloys
+CRS,stock,materials,Carpenter Technology specialty alloys aerospace superalloys
+UMI.BR,stock,materials,Umicore germanium substrates battery materials catalysts recycling
+MCHP,stock,technology,Microchip microcontrollers FPGAs radiation tolerant space chips
+HXL,stock,materials,Hexcel carbon fibre composites aerospace structures
+PKE,stock,materials,Park Aerospace composite materials rocket ablatives
+ADI,stock,technology,Analog Devices analog mixed signal power chips space qualified
+STM,stock,technology,STMicroelectronics analog power chips radiation hardened Starlink phased array
+NEU,stock,materials,NewMarket petroleum additives AMPAC ammonium perchlorate propulsion
+IFX.DE,stock,technology,Infineon power semiconductors radiation hardened MOSFETs automotive
+TXN,stock,technology,Texas Instruments analog chips space enhanced products power
+LITE,stock,technology,Lumentum lasers optical components transceivers photonics
+CACI,stock,technology,CACI government IT defense optical laser communication terminals cyber
+6723.T,stock,technology,Renesas microcontrollers analog radiation hardened power Intersil
+MRCY,stock,industrials,Mercury Systems rugged secure processing modules defense electronics
+COHR,stock,technology,Coherent lasers optics silicon carbide indium phosphide optical transceivers
+TDY,stock,technology,Teledyne imaging sensors space electronics data converters
+HEI,stock,industrials,HEICO aerospace components space grade memory modules electronics
+AVIO.MI,stock,industrials,Avio Vega launcher solid rocket motors Europe space
+GILT,stock,communication,Gilat satellite ground stations VSAT amplifiers
+6965.T,stock,technology,Hamamatsu Photonics photodetectors optical sensors lasers
+CMTL,stock,communication,Comtech satellite communications ground equipment
+OHB.DE,stock,industrials,OHB satellite manufacturer Galileo Europe space
+HO.PA,stock,industrials,Thales defense electronics Thales Alenia Space satellites cybersecurity
+ETL.PA,stock,communication,Eutelsat geostationary satellite operator OneWeb
+AIR.PA,stock,industrials,Airbus aircraft satellites Tesat laser terminals defense space
+186A.T,stock,industrials,Astroscale space debris removal satellite servicing
+ARKX,etf,industrials,ARK space and defense innovation ETF
+AAC.ST,stock,industrials,AAC Clyde Space small satellites subsystems
+SESG.PA,stock,communication,SES satellite operator geostationary medium earth orbit
+UFO,etf,industrials,Procure space ETF satellites launch
+AME,stock,industrials,AMETEK electronic instruments sensors thermal aerospace
+PH,stock,industrials,Parker Hannifin motion control fluid thermal systems aerospace
+5803.T,stock,industrials,Fujikura optical fibre cables heat pipes data center connectivity
+CHKP,stock,technology,Check Point network security firewalls cybersecurity
+SAIL,stock,technology,SailPoint identity governance security machine identities
+RBRK,stock,technology,Rubrik cyber resilience backup ransomware recovery data security
+RPD,stock,technology,Rapid7 vulnerability management security operations
+QLYS,stock,technology,Qualys vulnerability management cloud security compliance
+TENB,stock,technology,Tenable exposure management vulnerability OT security
+VRNS,stock,technology,Varonis data security posture insider threat
+BA,stock,industrials,Boeing aircraft defense space Spectrolab solar cells
+NTSK,stock,technology,Netskope secure access service edge cloud security
+AKAM,stock,technology,Akamai content delivery edge security DDoS protection
+CLBT,stock,technology,Cellebrite digital forensics law enforcement
+BAH,stock,technology,Booz Allen government consulting cyber defense IT
+GEN,stock,technology,Gen Digital consumer cybersecurity Norton antivirus identity protection
+CVLT,stock,technology,Commvault data protection cyber resilience backup
+FFIV,stock,technology,F5 application security networking
+LDOS,stock,technology,Leidos government IT defense cyber services
+BUG,etf,technology,Global X cybersecurity ETF
+FWONK,stock,communication,Formula One Group F1 commercial rights MotoGP motorsport media
+YSN.DE,stock,technology,secunet German government cybersecurity encryption
+053800.KQ,stock,technology,AhnLab Korean antivirus endpoint security
+4704.T,stock,technology,Trend Micro endpoint cloud OT cybersecurity
+RACE,stock,consumer discretionary,Ferrari luxury sports cars Formula 1 team power units
+PIRC.MI,stock,consumer discretionary,Pirelli tyres Formula 1 sole tyre supplier motorsport
+MBG.DE,stock,consumer discretionary,Mercedes-Benz cars Formula 1 power unit supplier team
+BRE.MI,stock,consumer discretionary,Brembo racing brakes Formula 1 MotoGP braking systems
+RNO.PA,stock,consumer discretionary,Renault cars Alpine Formula 1 team
+BMW.DE,stock,consumer discretionary,BMW premium cars motorsport
+F,stock,consumer discretionary,Ford cars trucks Red Bull Formula 1 power unit partner NASCAR
+7267.T,stock,consumer discretionary,Honda cars motorcycles Formula 1 Aston Martin power unit MotoGP
+AML.L,stock,consumer discretionary,Aston Martin luxury sports cars Formula 1 brand
+GM,stock,consumer discretionary,General Motors Cadillac Formula 1 team cars trucks
+VOW3.DE,stock,consumer discretionary,Volkswagen Audi Formula 1 team Ducati MotoGP cars
+PAG,stock,consumer discretionary,Penske Automotive dealerships IndyCar link
+7272.T,stock,consumer discretionary,Yamaha Motor motorcycles MotoGP marine
+TM,stock,consumer discretionary,Toyota cars motorsport Haas partnership
+MC.PA,stock,consumer discretionary,LVMH luxury goods Formula 1 global partner watches
+GT,stock,consumer discretionary,Goodyear tyres NASCAR
+AS,stock,consumer discretionary,Amer Sports Wilson tennis racquets balls Arcteryx Salomon
+HLLY,stock,consumer discretionary,Holley performance automotive aftermarket racing parts
+ONON,stock,consumer discretionary,On Holding running and tennis shoes apparel Federer
+PIA.MI,stock,consumer discretionary,Piaggio Aprilia motorcycles MotoGP scooters
+7936.T,stock,consumer discretionary,ASICS running tennis shoes sportswear
+5108.T,stock,consumer discretionary,Bridgestone tyres
+ML.PA,stock,consumer discretionary,Michelin tyres endurance racing
+ADS.DE,stock,consumer discretionary,adidas sportswear shoes tennis football
+LTH,stock,consumer discretionary,Life Time premium athletic clubs tennis pickleball courts
+SRAD,stock,communication,Sportradar sports data betting feeds tennis ATP official data
+7906.T,stock,consumer discretionary,Yonex tennis badminton racquets strings shoes
+GENI,stock,communication,Genius Sports sports data betting technology
+081660.KS,stock,consumer discretionary,Misto Holdings Fila tennis apparel Acushnet golf
+5110.T,stock,consumer discretionary,Sumitomo Rubber Dunlop tennis balls tyres Srixon
+2020.HK,stock,consumer discretionary,ANTA Sports sportswear China Amer Sports shareholder
+ESCA,stock,consumer discretionary,Escalade sporting goods Onix pickleball equipment
+LULU,stock,consumer discretionary,lululemon athletic apparel tennis
+FRAS.L,stock,consumer discretionary,Frasers Group sports retail Slazenger
+UAA,stock,consumer discretionary,Under Armour sportswear mass market
+DKS,stock,consumer discretionary,Dick's Sporting Goods sports retail
+SBGI,stock,communication,Sinclair broadcast TV Tennis Channel owner
+9983.T,stock,consumer discretionary,Fast Retailing Uniqlo apparel tennis sponsorship
+PUM.DE,stock,consumer discretionary,Puma sportswear motorsport apparel
+CAT,stock,industrials,Caterpillar construction mining machinery engines heavy equipment
+STLD,stock,materials,Steel Dynamics electric arc furnace steel
+CMC,stock,materials,Commercial Metals rebar steel
+DE,stock,industrials,Deere agricultural construction machinery
+NUE,stock,materials,Nucor electric arc furnace steel reshoring
+CMI,stock,industrials,Cummins engines power generation heavy duty
+CLF,stock,materials,Cleveland-Cliffs integrated steel iron ore
+EMR,stock,industrials,Emerson automation industrial controls
+MT,stock,materials,ArcelorMittal integrated steel global
+5401.T,stock,materials,Nippon Steel integrated steel US Steel owner
+TEX,stock,industrials,Terex aerial work platforms material processing machinery
+SSAB-B.ST,stock,materials,SSAB fossil-free green steel Sweden
+6301.T,stock,industrials,Komatsu mining construction machinery
+MTW,stock,industrials,Manitowoc tower and crawler cranes
+KCR.HE,stock,industrials,Konecranes industrial and port cranes
+VOE.VI,stock,materials,voestalpine specialty steel Austria
+STRL,stock,industrials,Sterling Infrastructure site development data centers fabs
+PRIM,stock,industrials,Primoris engineering construction utilities energy
+METSO.HE,stock,industrials,Metso mining equipment aggregates minerals processing
+6305.T,stock,industrials,Hitachi Construction Machinery excavators mining
+FLR,stock,industrials,Fluor engineering construction megaprojects NuScale stake
+SAND.ST,stock,industrials,Sandvik mining equipment tools
+WEIR.L,stock,industrials,Weir mining equipment pumps consumables
+ANDR.VI,stock,industrials,Andritz hydro pulp metals equipment engineering
+MTZ,stock,industrials,MasTec infrastructure construction grid pipelines
+CRH,stock,materials,CRH aggregates cement building materials
+LIN,stock,materials,Linde industrial gases fabs steel
+APD,stock,materials,Air Products industrial gases hydrogen
+MLM,stock,materials,Martin Marietta aggregates infrastructure
+AI.PA,stock,materials,Air Liquide industrial gases
+HEI.DE,stock,materials,Heidelberg Materials cement aggregates
+VMC,stock,materials,Vulcan Materials aggregates infrastructure
+329180.KS,stock,industrials,HD Hyundai Heavy Industries shipbuilding naval engines
+BSX,stock,health care,Boston Scientific cardiology pulsed field ablation medical devices
+URI,stock,industrials,United Rentals equipment rental construction
+PAVE,etf,industrials,Global X US infrastructure development ETF
+7013.T,stock,industrials,IHI heavy engineering jet engines turbines
+SYK,stock,health care,Stryker orthopaedics Mako surgical robots medical devices
+7011.T,stock,industrials,Mitsubishi Heavy Industries turbines nuclear defense shipbuilding
+SIE.DE,stock,industrials,Siemens automation electrification industrial software
+PRCT,stock,health care,Procept BioRobotics urology surgical robot
+TMDX,stock,health care,TransMedics organ transplant perfusion
+PEN,stock,health care,Penumbra thrombectomy stroke vascular devices
+EW,stock,health care,Edwards Lifesciences heart valves TAVR structural heart
+IRTC,stock,health care,iRhythm cardiac monitoring patches arrhythmia
+MDT,stock,health care,Medtronic medical devices cardiology diabetes
+ZBH,stock,health care,Zimmer Biomet hip knee joint replacement
+ABT,stock,health care,Abbott medical devices diagnostics glucose monitors
+DEMANT.CO,stock,health care,Demant hearing aids audiology
+207940.KS,stock,health care,Samsung Biologics contract drug manufacturing CDMO
+SHL.DE,stock,health care,Siemens Healthineers medical imaging diagnostics
+GN.CO,stock,health care,GN Store Nord hearing aids headsets
+SOON.SW,stock,health care,Sonova hearing aids cochlear implants
+LONN.SW,stock,health care,Lonza contract drug manufacturing CDMO biologics
+AMP.MI,stock,health care,Amplifon hearing care retail
+6869.T,stock,health care,Sysmex diagnostics hinotori surgical robot
+BKD,stock,health care,Brookdale senior living communities
+ALC,stock,health care,Alcon eye care cataract surgery ophthalmology
+RMD,stock,health care,ResMed sleep apnea respiratory devices
+ENSG,stock,health care,Ensign Group skilled nursing senior care
+WELL,stock,real estate,Welltower senior housing healthcare REIT
+VTR,stock,real estate,Ventas senior housing healthcare REIT
+SFZN.SW,stock,health care,Siegfried contract drug manufacturing
+BANB.SW,stock,health care,Bachem peptide manufacturing GLP-1 CDMO
+CSG.AS,stock,industrials,CSG Czechoslovak Group ammunition artillery shells vehicles
+SAAB-B.ST,stock,industrials,Saab missiles fighter jets sensors defense Sweden
+IHI,etf,health care,iShares US medical devices ETF
+KOG.OL,stock,industrials,Kongsberg missiles NASAMS air defense naval systems
+LDO.MI,stock,industrials,Leonardo helicopters defense electronics Italy
+RHM.DE,stock,industrials,Rheinmetall ammunition artillery tanks vehicles Germany
+R3NK.DE,stock,industrials,RENK tank transmissions gearboxes defense
+HAG.DE,stock,industrials,Hensoldt radars sensors optronics defense
+THEON.AS,stock,industrials,Theon night vision thermal imaging defense optics
+EXA.PA,stock,industrials,Exail naval drones navigation systems defense
+BA.L,stock,industrials,BAE Systems munitions submarines combat vehicles defense
+CHG.L,stock,industrials,Chemring energetics countermeasures munitions components
+QQ.L,stock,industrials,QinetiQ defense testing technology
+012450.KS,stock,industrials,Hanwha Aerospace K9 howitzers engines defense exports
+DRO.AX,stock,industrials,DroneShield counter-drone systems
+103140.KS,stock,industrials,Poongsan ammunition copper alloys
+DCO,stock,industrials,Ducommun aerostructures defense electronics
+RCAT,stock,industrials,Red Cat military drones
+LOAR,stock,industrials,Loar niche aerospace components
+064350.KS,stock,industrials,Hyundai Rotem K2 tanks rail
+079550.KS,stock,industrials,LIG Nex1 missiles guided weapons Korea
+CW,stock,industrials,Curtiss-Wright defense electronics nuclear reactor pumps components
+EUAD,etf,industrials,Select STOXX Europe aerospace and defense ETF
+VITL,stock,consumer staples,Vital Farms pasture raised eggs butter protein
+TDG,stock,industrials,TransDigm proprietary aerospace components
+SHLD,etf,industrials,Global X defense technology ETF
+AVO,stock,consumer staples,Mission Produce avocados fresh produce
+DOLE,stock,consumer staples,Dole fresh fruit vegetables produce
+CALM,stock,consumer staples,Cal-Maine eggs protein
+SFM,stock,consumer staples,Sprouts Farmers Market organic natural grocery healthy food
+DSFIR.AS,stock,materials,dsm-firmenich nutrition ingredients vitamins taste
+SMPL,stock,consumer staples,Simply Good Foods Quest protein bars Atkins
+BRBR,stock,consumer staples,BellRing Premier Protein shakes
+NGVC,stock,consumer staples,Natural Grocers organic grocery
+GL9.IR,stock,consumer staples,Glanbia whey protein Optimum Nutrition ingredients
+KRZ.IR,stock,consumer staples,Kerry taste and nutrition ingredients
+NSIS-B.CO,stock,materials,Novonesis enzymes probiotics biosolutions
+POST,stock,consumer staples,Post Holdings cereal packaged food
+PRY.MI,stock,industrials,Prysmian high voltage subsea power cables grid
+HRL,stock,consumer staples,Hormel packaged meat processed food
+2267.T,stock,consumer staples,Yakult probiotic drinks functional dairy
+BCPC,stock,consumer staples,Balchem nutrition ingredients choline minerals
+BN.PA,stock,consumer staples,Danone yoghurt high protein dairy water
+ENR.DE,stock,industrials,Siemens Energy grid technology gas turbines wind
+267260.KS,stock,industrials,HD Hyundai Electric power transformers switchgear
+298040.KS,stock,industrials,Hyosung Heavy Industries transformers
+NEX.PA,stock,industrials,Nexans power cables grid electrification
+NKT.CO,stock,industrials,NKT high voltage power cables
+006260.KS,stock,industrials,LS Corp power cables
+010120.KS,stock,industrials,LS Electric switchgear transformers
+5802.T,stock,industrials,Sumitomo Electric power cables optical fibre
+FSLR,stock,utilities,First Solar thin film solar panels US manufacturing
+NXT,stock,utilities,Nextpower Nextracker solar trackers
+ENPH,stock,utilities,Enphase solar microinverters residential
+XYL,stock,industrials,Xylem water technology pumps treatment
+6501.T,stock,industrials,Hitachi grid power systems IT
+VWS.CO,stock,utilities,Vestas wind turbines
+SU.PA,stock,industrials,Schneider Electric energy management electrification
+VIE.PA,stock,utilities,Veolia water waste energy services
+6370.T,stock,industrials,Kurita water treatment ultrapure water fabs
+BFSA.DE,stock,materials,Befesa steel dust aluminium recycling
+BTU,stock,energy,Peabody thermal coal mining
+WHC.AX,stock,energy,Whitehaven coal mining Australia
+BMI,stock,industrials,Badger Meter smart water meters
+ROCK-B.CO,stock,materials,Rockwool stone wool insulation
+KRX.IR,stock,materials,Kingspan insulation building envelope
+6367.T,stock,industrials,Daikin heat pumps air conditioning
+KAP.L,stock,energy,Kazatomprom uranium mining Kazakhstan
+NXE,stock,energy,NexGen uranium developer Canada
+U-U.TO,etf,energy,Sprott Physical Uranium Trust uranium price
+PDN.AX,stock,energy,Paladin uranium producer
+QCLN,etf,utilities,clean energy ETF
+GRID,etf,industrials,smart grid infrastructure ETF
+BOE.AX,stock,energy,Boss Energy uranium producer
+DNN,stock,energy,Denison uranium developer
+YCA.L,stock,energy,Yellow Cake physical uranium holding
+IMSR,stock,utilities,Terrestrial Energy molten salt small modular reactor
+FRMI,stock,utilities,Fermi nuclear powered data center campus
+NNE,stock,utilities,Nano Nuclear microreactors
+XE,stock,utilities,X-energy Xe-100 small modular reactor TRISO fuel
+034020.KS,stock,industrials,Doosan Enerbility reactor vessels nuclear components turbines
+5631.T,stock,industrials,Japan Steel Works reactor forgings
+RR.L,stock,industrials,Rolls-Royce aero engines small modular reactors
+UUUU,stock,energy,Energy Fuels uranium rare earths
+UEC,stock,energy,Uranium Energy uranium producer US
+URNM,etf,energy,uranium miners ETF
+MIR,stock,industrials,Mirion radiation detection dosimetry nuclear
+OSIS,stock,industrials,OSI Systems security screening optoelectronics
+TLN,stock,utilities,Talen Energy nuclear power plant data center power purchase
+9503.T,stock,utilities,Kansai Electric nuclear utility Japan
+CEZ.PR,stock,utilities,CEZ Czech utility nuclear power
+300502.SZ,stock,technology,Eoptolink optical transceivers 800G AI data center China
+FN,stock,technology,Fabrinet optical module contract manufacturing
+300308.SZ,stock,technology,Zhongji Innolight optical transceivers 800G 1.6T AI China
+095340.KQ,stock,technology,ISC semiconductor test sockets
+042700.KS,stock,technology,Hanmi Semiconductor TC bonders HBM packaging equipment
+005930.KS,stock,technology,Samsung Electronics memory HBM foundry
+089030.KQ,stock,technology,Techwing memory test handlers HBM
+000660.KS,stock,technology,SK hynix HBM high bandwidth memory DRAM
+058470.KQ,stock,technology,Leeno test sockets probes
+3711.TW,stock,technology,ASE advanced packaging OSAT testing
+BESI.AS,stock,technology,BE Semiconductor hybrid bonding die attach advanced packaging equipment
+2802.T,stock,consumer staples,Ajinomoto ABF build-up film chip substrates seasonings
+3037.TW,stock,technology,Unimicron ABF substrates PCBs
+6315.T,stock,technology,Towa semiconductor molding equipment HBM
+6146.T,stock,technology,Disco dicing grinding equipment advanced packaging
+4062.T,stock,technology,Ibiden ABF package substrates AI accelerators
+6515.TW,stock,technology,WinWay test sockets
+4004.T,stock,materials,Resonac semiconductor packaging materials
+6223.TWO,stock,technology,MPI probe cards test equipment
+2368.TW,stock,technology,Gold Circuit high layer count PCBs AI servers
+6857.T,stock,technology,Advantest semiconductor testers SoC HBM
+2383.TW,stock,technology,Elite Material copper clad laminate PCBs
+ATS.VI,stock,technology,AT&S IC substrates PCBs
+2449.TW,stock,technology,King Yuan Electronics chip testing services
+TTMI,stock,technology,TTM Technologies PCBs defense RF
+ALAB,stock,technology,Astera Labs PCIe retimers connectivity AI servers
+007660.KS,stock,technology,ISU Petasys high layer PCBs AI accelerators
+3533.TW,stock,technology,Lotes CPU sockets connectors
+APH,stock,technology,Amphenol connectors cables sensors
+6669.TW,stock,technology,Wiwynn server rack ODM hyperscalers
+3665.TW,stock,technology,BizLink cables interconnect
+CRDO,stock,technology,Credo active electrical cables SerDes connectivity
+285A.T,stock,technology,Kioxia NAND flash SSD storage
+2330.TW,stock,technology,TSMC semiconductor foundry leading edge advanced packaging
+2301.TW,stock,technology,Lite-On power supplies optoelectronics
+3017.TW,stock,technology,Asia Vital Components liquid cooling thermal
+2382.TW,stock,technology,Quanta Computer AI server ODM
+3231.TW,stock,technology,Wistron AI server ODM
+2317.TW,stock,technology,Hon Hai Foxconn electronics AI servers assembly
+2308.TW,stock,technology,Delta Electronics power supplies HVDC power shelves cooling
+CLS,stock,technology,Celestica electronics manufacturing AI networking switches
+8299.TWO,stock,technology,Phison SSD controllers storage space grade
+VICR,stock,technology,Vicor power modules AI accelerators
+AAOI,stock,technology,Applied Optoelectronics optical transceivers lasers
+2454.TW,stock,technology,MediaTek chips satellite communications smartphones
+TER,stock,technology,Teradyne semiconductor test robotics
+AMKR,stock,technology,Amkor advanced packaging OSAT
+MPWR,stock,technology,Monolithic Power power management chips AI servers
+ONTO,stock,technology,Onto Innovation process control advanced packaging inspection
+WOLF,stock,technology,Wolfspeed silicon carbide wafers power chips
+CIEN,stock,technology,Ciena optical networking coherent optics data center interconnect
+CAMT,stock,technology,Camtek inspection metrology advanced packaging
+GLW,stock,technology,Corning optical fibre glass specialty materials
+8035.T,stock,technology,Tokyo Electron semiconductor equipment

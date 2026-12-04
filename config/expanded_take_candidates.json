@@ -1,0 +1,324 @@
+{
+  "space-data-centers": {
+    "2": [
+      "IRDM",
+      "VSAT",
+      "CCOI"
+    ],
+    "3": [
+      "NPO",
+      "LFUS",
+      "BELFB",
+      "VSH"
+    ],
+    "4": [
+      "MTSI",
+      "VSH",
+      "DIOD",
+      "POWI"
+    ],
+    "5": [
+      "CRS",
+      "KALU",
+      "CSTM"
+    ]
+  },
+  "cybersecurity": {
+    "2": [
+      "CYBR",
+      "TDC",
+      "RDWR",
+      "S"
+    ],
+    "4": [
+      "SAIC",
+      "PSN"
+    ],
+    "5": [
+      "CSCO",
+      "JNPR"
+    ]
+  },
+  "motorsport": {
+    "2": [
+      "BWA",
+      "DAN",
+      "ALSN",
+      "VC"
+    ],
+    "3": [
+      "SMP",
+      "DORM"
+    ]
+  },
+  "tennis": {
+    "2": [
+      "DKS",
+      "ASO"
+    ]
+  },
+  "heavy-industry": {
+    "2": [
+      "ACM",
+      "J",
+      "EME",
+      "KBR",
+      "TTEK"
+    ],
+    "3": [
+      "MGRC",
+      "WSC",
+      "HEES",
+      "HRI"
+    ],
+    "4": [
+      "AIT",
+      "ROK",
+      "ITW",
+      "GWW",
+      "MSM"
+    ],
+    "5": [
+      "EXP",
+      "SUM",
+      "CMC",
+      "GVA"
+    ]
+  },
+  "ageing-healthcare": {
+    "2": [
+      "GMED",
+      "SILK",
+      "INSP",
+      "ITGR"
+    ],
+    "3": [
+      "INSP",
+      "AVNS"
+    ],
+    "4": [
+      "QDEL",
+      "TECH",
+      "ICUI"
+    ],
+    "5": [
+      "OHI",
+      "NHI",
+      "SBRA",
+      "CTRE",
+      "BKD"
+    ]
+  },
+  "defense": {
+    "2": [
+      "BWXT",
+      "HII"
+    ],
+    "3": [
+      "POWW",
+      "OLN"
+    ],
+    "4": [
+      "DRS",
+      "MTSI",
+      "VSAT",
+      "AVAV"
+    ],
+    "5": [
+      "HWM",
+      "CRS",
+      "NPO",
+      "MOG-A",
+      "KALU"
+    ]
+  },
+  "healthy-food": {
+    "2": [
+      "HAIN",
+      "LWAY",
+      "JJSF",
+      "SENEA"
+    ],
+    "3": [
+      "LMNR",
+      "FDP",
+      "CVGW",
+      "ANDE"
+    ],
+    "4": [
+      "INGR",
+      "SXT",
+      "DAR"
+    ]
+  },
+  "esg-transition": {
+    "2": [
+      "WCC",
+      "PLPC",
+      "WIRE",
+      "BELFB"
+    ],
+    "3": [
+      "HUBB",
+      "POWL",
+      "NVT",
+      "MYRG"
+    ],
+    "4": [
+      "WTS",
+      "AOS",
+      "MSEX",
+      "BMI",
+      "FELE"
+    ],
+    "5": [
+      "CLH",
+      "CWST"
+    ]
+  },
+  "nuclear": {
+    "2": [
+      "FLR",
+      "J",
+      "KBR"
+    ],
+    "3": [
+      "HWM",
+      "CRS",
+      "NPO",
+      "MOG-A"
+    ],
+    "4": [
+      "UEC",
+      "UUUU",
+      "DNN",
+      "URG",
+      "UROY"
+    ],
+    "5": [
+      "TTEK",
+      "TDY",
+      "OSIS"
+    ]
+  },
+  "chips-and-modules": {
+    "2": [
+      "MTSI",
+      "AAOI",
+      "SIMO",
+      "DIOD"
+    ],
+    "3": [
+      "AMKR",
+      "TSEM",
+      "ONTO"
+    ],
+    "4": [
+      "ACLS",
+      "AEHR",
+      "KLIC",
+      "FORM",
+      "COHU",
+      "VSH"
+    ],
+    "5": [
+      "SMTC",
+      "TTMI",
+      "SANM",
+      "MOD"
+    ]
+  },
+  "ai-power-crunch": {
+    "2": [
+      "BKR",
+      "CMI",
+      "GNRC"
+    ],
+    "3": [
+      "POWL",
+      "HUBB",
+      "NVT",
+      "WCC",
+      "PLPC"
+    ],
+    "4": [
+      "MOD",
+      "AAON",
+      "FLEX",
+      "TT",
+      "JCI",
+      "VSH"
+    ],
+    "5": [
+      "UEC",
+      "NRG"
+    ]
+  },
+  "glp1-drinks-over-snacks": {
+    "2": [
+      "WST",
+      "STE",
+      "RGEN",
+      "TECH"
+    ],
+    "3": [
+      "FIZZ",
+      "COKE",
+      "KOF",
+      "CCEP"
+    ],
+    "4": [
+      "LWAY",
+      "HAIN",
+      "VITL",
+      "INGR"
+    ]
+  },
+  "trade-down": {
+    "2": [
+      "BURL",
+      "OLLI",
+      "FIVE"
+    ],
+    "3": [
+      "SENEA",
+      "JJSF"
+    ]
+  },
+  "ai-eats-it-services": {
+    "2": [
+      "EQIX",
+      "DLR",
+      "SMCI",
+      "FLEX"
+    ],
+    "3": [
+      "GTLB",
+      "TEAM",
+      "DT",
+      "ESTC",
+      "CFLT",
+      "MDB",
+      "PD"
+    ]
+  },
+  "copper-electrification": {
+    "2": [
+      "WCC",
+      "PLPC",
+      "WIRE",
+      "BELFB"
+    ],
+    "3": [
+      "HUBB",
+      "POWL",
+      "NVT",
+      "MYRG"
+    ],
+    "4": [
+      "MTRN",
+      "CMC",
+      "CRS"
+    ]
+  }
+}

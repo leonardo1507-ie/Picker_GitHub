@@ -1,0 +1,11 @@
+{
+ "gbm_params": {
+  "learning_rate": 0.05,
+  "max_depth": 3,
+  "max_iter": 200
+ },
+ "tuned_on": "2019-2022 folds",
+ "criterion": "QLIKE",
+ "validation": "fully observed targets within each fold",
+ "data_sha256": "e2d6aacd00a29e9e512854f95c5c9eb7a9f9ae71dec8a7dd4199e62212e0b373"
+}
